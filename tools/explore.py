@@ -257,6 +257,11 @@ def main(seconds, fresh=False):
             if time.time() - saved > 60: saved = time.time(); save(A, p)
             if time.time() - last > 15: last = time.time(); print(f"{seconds - end + last:.0f}s runs {n} states {len(A['cells'])} texts {len(A['texts'])} pages {len(A['pages'])} step {max(k[4] for k in A['cells']) if A['cells'] else 0}", flush=True)
     save(A, p); print('errors', A['err'].most_common(5)); return A
+def swap(a, b):
+    for i in range(60):                                                         # Windows refuses while another program reads the old file
+        try: return os.replace(a, b)
+        except PermissionError: time.sleep(1)
+    os.replace(a, b)
 def save(A, p):
-    pickle.dump(A, open(p + '.new', 'wb')); os.replace(p + '.new', p); json.dump([[t, *map(str, v)] for t, v in A['pages'].items()], open(os.path.join(OUT, 'pages.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    pickle.dump(A, open(p + '.new', 'wb')); swap(p + '.new', p); json.dump([[t, *map(str, v)] for t, v in A['pages'].items()], open(os.path.join(OUT, 'pages.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 if __name__ == '__main__': main(float(sys.argv[1]), 'fresh' in sys.argv)

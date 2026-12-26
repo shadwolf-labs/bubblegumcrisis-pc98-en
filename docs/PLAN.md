@@ -6,7 +6,7 @@
 | 2 | Glossary approved by the user; script put in playing order (docs/SCENES.md) | done 2026-12-25 |
 | 3 | Translate all texts (text/*.txt, 1,143 paragraphs), whole sentences, not line by line | first draft done 2026-12-25 |
 | 4 | Pictures: find all Japanese ones, decoder/packer, "District 13" line, "Day", credit line | done 2026-12-25 |
-| 5 | Play the whole game through in English; every scene, choice, error and ending | to do |
+| 5 | Play the whole game through in English; every scene, choice, error and ending | done 2026-12-25 (automatic player; fights not won by hand) |
 | 6 | User review, fixes | to do |
 | 7 | Patches, README, release (only when the user says so) | to do |
 

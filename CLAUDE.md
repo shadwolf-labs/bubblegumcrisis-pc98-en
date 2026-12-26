@@ -38,4 +38,5 @@ extract.py (all dialogue -> work/script.tsv, work/unique.tsv) · build.py (Engli
 english.py (reads, wraps and checks the English) · scenes.py (numbered paragraphs, work/scenes.txt) · sim.py (runs the game without an emulator; needs `pip install unicorn numpy pillow`) · english.asm / english.bin (our text
 engine; nasm) · script.py (script decompiler) · text.py (text code) · disk.py (disks and file index) · game.py (paths) ·
 emu.py (invisible emulator runs, screenshots) · pics.py (picture decoder, overviews) · pictures.py (English pictures, packer) · lettering.py (draws art/*.png) ·
-verify.py (checks the built disks, run after every build) · contact.py (contact sheets) · diskdiff.py (changed sectors)
+play.py (plays the game in the simulator) · explore.py (plays everything on all cores) · unseen.py (texts never shown) ·
+testsave.py (story points as save slots for the emulator) · verify.py (checks the built disks, run after every build) · contact.py (contact sheets) · diskdiff.py (changed sectors)

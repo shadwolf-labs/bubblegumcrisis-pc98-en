@@ -13,3 +13,7 @@
 - 2026-12-25: headlines are free, not literal: "Another Old Man Dies Alone", "What Is K2, Ruler of the Underworld?". Reverse: lettering.py.
 - 2026-12-25: the credit stands on the first screen (below the maker's logo) and on the start menu, because the menu is skipped while there are no saves.
   Reverse: CREDIT part in build.py, paragraph 5 in text/1_office_intro.txt.
+- 2026-12-25: the automatic player decides fights and the mini-game at random (cheat flag in play.py, tools only; the game itself is unchanged).
+- 2026-12-25: the Cadillacs' place is "hideout" for both Japanese words used. Reverse: text/*.txt.
+- 2026-12-25: the credit "anime video series" became "the anime series" to stay centred. Reverse: paragraph 301 in text/1_office_intro.txt.
+- 2026-12-25: the day 2 dead end of the original game was left as it is, because only translation changes are allowed; the user decides whether to fix it.

@@ -35,3 +35,15 @@
 - Only checked as pictures drawn from the built disk: maps of days 5-7, HOT / DEAL labels.
 - Didn't work: the credit as part of the logo picture (file too full).
 - Next: milestone 5, play the whole game through in English.
+
+## 2026-12-25 Milestone 5: the whole game played in English
+- Finished: an automatic player (simulator) went from the first day to the end of day 7, ending, credits and music mode. About 1,530 text pieces and 1,820 screens
+  reached; all new screens were read, none contains Japanese. The five fights were also run for real for a while (random key presses).
+- Seen in the emulator: loads of days 1-7, office, towns, maps of days 2, 4, 5, 6, 7, clue pages, ID cards. Day 7 with no sound board, 26K and 86.
+- Fixed: a cut-off line about changing characters, "hideout" now one word for the same place everywhere, a double space in "Good luck, Priss.",
+  indents of the ID card list, a stray line break, one of Mackie's lines, an off-centre credit line.
+- Found in the ORIGINAL game: on day 2 the story can get stuck for good (NOTES, "Dead ends"). Not changed; the user decides.
+- Not checked: winning the fights by hand (the explorer decides them at random); ending and fights in the real emulator (only in the simulator); music by ear.
+  Roughly 120 lines (mostly small talk) were never reached by the player; they passed only the automatic width and height check.
+- Didn't work at first: directions learned under a wrong place name sent the explorer in circles; lift floors must count as separate places.
+- Next: milestone 6, the user plays it and says what to change.

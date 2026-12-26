@@ -1,6 +1,6 @@
 """Plays the English game by itself on all cores and keeps every state it has not seen before: python -X utf8 tools/explore.py SECONDS [fresh]
 Results in work/explore/: archive.pkl (game states, how each was reached), pages.json (every different screen of text), report on the console."""
-import collections, json, multiprocessing as mp, os, pickle, random, sys, time
+import collections, json, multiprocessing as mp, os, pickle, random, re, sys, time
 import game, play
 FAST = True; TOUR = float(os.environ.get('TOUR', .6)); FRONT = float(os.environ.get('FRONT', .65))      # FRONT = share of the work spent on the newest part of the story
 OUT = os.path.join(game.WORK, 'explore'); TEMP = {0x00, 0x64, 0x77, 0x7d}    # flags the street engine uses for itself
@@ -9,8 +9,11 @@ def story(g):
     f = bytearray(g.flags())
     for t in TEMP: f[t >> 3] &= ~(1 << (t & 7))
     return (g.b(3), g.b(0), g.b(0x2c), bytes(f).hex(), bytes(g.b(c) for c in COUNT).hex())
+def place(g):
+    """area file; for rooms also the camera position, as several rooms share one file"""
+    return (*g.files.get(0xe000), *([] if g.street() else [g.w(0x10)]))
 def cell(g):
-    k = g.stop; return (k, g.files.get(0xd000), g.files.get(0xe000) if k == 'S' else g.at[1] if k else None) + story(g)
+    k = g.stop; return (k, g.files.get(0xd000), place(g) if k == 'S' else g.at[1] if k else None) + story(g)
 def flag(c, n): return bytes.fromhex(c[6])[n >> 3] >> (n & 7) & 1
 def dead(c):
     """states from which the original game cannot be finished (NOTES, "Dead ends"): not explored further"""
@@ -67,7 +70,7 @@ def actions(g):
     if k == 'N': return [('n', i) for i in ((0, 1, 2, 3) if g.at[1] == 0xd123 else range(10))]      # office menu: saving and loading are tested elsewhere
     if k == 'S':
         lo, hi = (0, 399) if g.street() else (g.w(0x10), g.w(0x10) + 38)
-        return [('go', *e) for e in triggers(g)] + [('talk', i) for i, p in enumerate(g.people()) if lo <= p[0] <= hi] + [('passer', 0), ('esc', 0)]
+        return [('go', *e) for e in triggers(g)] + [('talk', i) for i, p in enumerate(g.people()) if lo <= p[0] <= hi] + [('use', x) for x in SPOTS.get(g.files.get(0xe000), ())] + [('passer', 0), ('esc', 0)]
     return [('any', i) for i in range(12)]
 class Run:
     def __init__(s): s.g = play.new(); s.boot(); s.g.cheat = True; s.pages = {}; s.texts = set()
@@ -117,6 +120,11 @@ class Run:
                         a = g.files.get(0xe000), g.pos(); g.hold([])      # the game notes the new position one step late
                         if g.stop == 'S': g.hold(g.TALK); s.settle()
                         if g.stop != 'S' or a != (g.files.get(0xe000), g.pos()): break
+        elif k == 'use':
+            way = routes(g)[0]; near = [p for p in way if p[0] == v]
+            if near and s.walk(min(near, key=lambda p: len(way[p]))):
+                g.hold([])
+                if g.stop == 'S': g.hold(g.TALK)
         elif k == 'esc': g.hold([(9, 7)])
         elif k == 'passer':
             for i in range(250):
@@ -140,7 +148,7 @@ def policy(A, target, rnd):
 R = None
 def task(a):
     global R
-    if R is None: R = Run()
+    if R is None: R = Run(); SPOTS.update(spots())
     z, tried, seed, steps, tour = a; rnd = random.Random(seed); g = R.g; R.pages = {}; R.texts = set(); out = []; did = []; ways = []; err = None
     if z is None:
         R.g = g = play.new(); R.boot(); R.settle()
@@ -164,7 +172,12 @@ def task(a):
                 for v in range(len(g.people())):
                     for _ in range(2):
                         if c[:3] == tour[0] and v < len(g.people()): do(('talk', v))
-            steps = 3
+                for a in [a for a in actions(g) if a[0] == 'use'] if g.stop == 'S' else []:
+                    if c[:3] == tour[0]: do(a)
+                if c[:3] == tour[0]:                                            # and try every door
+                    z0, c0 = g.snap(), c
+                    for a in [a for a in actions(g) if a[0] == 'go']: g.restore(z0); c = c0; do(a)
+            steps = 2
         for i in range(steps):
             acts = actions(g); free = [x for x in acts if x not in tried.get(c, ())] if i == 0 and not tour else acts
             do(rnd.choice(free or acts))
@@ -178,9 +191,18 @@ def key_areas():
         if l.startswith('===== FILE'): f = int(l.split()[2]), int(l.split('disk ')[1][0]) - 1
         elif l.strip().startswith('add ') and l.split()[2] != '0' and int(l.split()[1], 16) < 0x40: o.add((f[1], f[0]))
     return o
-KEY = set()
+KEY = set(); SPOTS = {}
+def spots():
+    """{area: positions its script asks for}: places where Space does something although nobody is there"""
+    o = collections.defaultdict(set); f = None
+    for l in open(os.path.join(game.WORK, 'scenes.txt'), encoding='utf-8'):
+        if l.startswith('===== FILE'): f = int(l.split('disk ')[1][0]) - 1, int(l.split()[2])
+        elif l.lstrip().startswith('if '):
+            for a in re.findall(r'\bpos==([0-9a-f]+)', l): o[f].add(int(a, 16))
+            for a, b in re.findall(r'\bpos>=?([0-9a-f]+)\)*&\(*pos<=?([0-9a-f]+)', l): o[f].add((int(a, 16) + int(b, 16)) // 2)
+    return {k: sorted(v) for k, v in o.items()}
 def main(seconds, fresh=False):
-    KEY.update(key_areas())
+    KEY.update(key_areas() | {(1, 77)})             # 77 is the room whose scene is in file 78
     os.makedirs(OUT, exist_ok=True); p = os.path.join(OUT, 'archive.pkl')
     A = {} if fresh or not os.path.exists(p) else pickle.load(open(p, 'rb'))
     A.setdefault('order', {}); A.setdefault('cells', {}); A.setdefault('pages', {}); A.setdefault('texts', set()); A.setdefault('tried', {}); A.setdefault('visits', collections.Counter()); A.setdefault('err', collections.Counter()); A.setdefault('gain', collections.Counter())
@@ -202,7 +224,7 @@ def main(seconds, fresh=False):
                     for k in A['cells']:
                         if (k[4], k[6]) in ks and k[0] in ('S', 'N') and k[5] < 4: from_.setdefault(((k[4], k[6]), k[5]), []).append(k)
                     if from_ and areas:
-                        w, q = min(((w, q) for w in from_ for q in areas), key=lambda e: (A['tours'][e] - (e[1][2] in KEY) - .8 * ks.index(e[0][0]) / len(ks), random.random()))
+                        w, q = min(((w, q) for w in from_ for q in areas), key=lambda e: (A['tours'][e] - (e[1][2][:2] in KEY) - .8 * ks.index(e[0][0]) / len(ks), random.random()))
                         A['tours'][w, q] += 1; top = max(from_[w], key=lambda k: (sum(bytes.fromhex(k[7])), random.random()))
                         c = random.choice(from_[w] + [top] * len(from_[w])); z = A['cells'][c][0]; t = {}; tour = (q, policy(A, q, random))
             jobs.append(pool.apply_async(task, ((z, t, seed, 1 if z is None else 6, tour),)))

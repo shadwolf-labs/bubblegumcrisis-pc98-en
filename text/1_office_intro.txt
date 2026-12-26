@@ -137,7 +137,7 @@
 145|Priss: "Looks like nobody knows where the boss is. Oh, sorry, it's time for my gig! Gotta run!"
 146|Sylia: "Priss, isn't your gig about to start?"
 147|Sylia: "Well done, Priss. That's enough for today. Go home to your trailer and get some rest."
-148|Wenly Kim is said to be/at the Cadillacs' hangout./Let's hurry!
+148|Wenly Kim is said to be/at the Cadillacs' hideout./Let's hurry!
 149|"Kim isn't there? Stake out the Slums and you'll run into him sooner or later."
 150|Kim was a pawn of the Boomers.
 151|Sylia: "Let's take Kim down. Then we may learn something."

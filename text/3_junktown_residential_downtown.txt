@@ -370,12 +370,12 @@
 1116|Central Tunnel
 1117|AD Police Clinic
 1118|Yakitori
-1119|Cadillacs' Hangout
+1119|Cadillacs' Hideout
 1120|Nene's Apt
 1121|DM Bio Lab
 1122|Sam's Room
 1123|Info Ctr.
-1124|Cadillacs' Hangout
+1124|Cadillacs' Hideout
 1125|Live Club
 1126|Slums Street Fight
 1127|Dr. Okada's Lab

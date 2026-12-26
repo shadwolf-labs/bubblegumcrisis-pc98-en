@@ -4,7 +4,7 @@ import collections, json, multiprocessing as mp, os, pickle, random, re, sys, ti
 import game, play
 FAST = True; TOUR = float(os.environ.get('TOUR', .6)); FRONT = float(os.environ.get('FRONT', .65))      # FRONT = share of the work spent on the newest part of the story
 OUT = os.path.join(game.WORK, 'explore'); TEMP = {0x00, 0x64, 0x77, 0x7d}    # flags the street engine uses for itself
-COUNT = (4, 5, 7, 0xf, 0x14, 0x1f, 0x34, 0x35, 0x36)   # counters the story depends on (talked twice, places visited)
+COUNT = (4, 5, 7, 0xf, 0x14, 0x1f, 0x34, 0x35, 0x36, 0x3c, 0x17)   # counters the story depends on (talked twice, places visited)
 def story(g):
     f = bytearray(g.flags())
     for t in TEMP: f[t >> 3] &= ~(1 << (t & 7))
@@ -176,7 +176,12 @@ def task(a):
                     if c[:3] == tour[0]: do(a)
                 if c[:3] == tour[0]:                                            # and try every door
                     z0, c0 = g.snap(), c
-                    for a in [a for a in actions(g) if a[0] == 'go']: g.restore(z0); c = c0; do(a)
+                    gos = [a for a in actions(g) if a[0] == 'go']
+                    for a in gos:
+                        g.restore(z0); c = c0; do(a)
+                        if c != c0 and c[:3] == c0[:3]:                         # something was switched on (card reader): the doors again
+                            z1, c1 = g.snap(), c
+                            for b in gos: g.restore(z1); c = c1; do(b)
             steps = 2
         for i in range(steps):
             acts = actions(g); free = [x for x in acts if x not in tried.get(c, ())] if i == 0 and not tour else acts
@@ -202,7 +207,7 @@ def spots():
             for a, b in re.findall(r'\bpos>=?([0-9a-f]+)\)*&\(*pos<=?([0-9a-f]+)', l): o[f].add((int(a, 16) + int(b, 16)) // 2)
     return {k: sorted(v) for k, v in o.items()}
 def main(seconds, fresh=False):
-    KEY.update(key_areas() | {(1, 77)})             # 77 is the room whose scene is in file 78
+    KEY.update(key_areas() | {(1, 77), (1, 130)})   # doors to the scenes in files 78 and 131
     os.makedirs(OUT, exist_ok=True); p = os.path.join(OUT, 'archive.pkl')
     A = {} if fresh or not os.path.exists(p) else pickle.load(open(p, 'rb'))
     A.setdefault('order', {}); A.setdefault('cells', {}); A.setdefault('pages', {}); A.setdefault('texts', set()); A.setdefault('tried', {}); A.setdefault('visits', collections.Counter()); A.setdefault('err', collections.Counter()); A.setdefault('gain', collections.Counter())
@@ -220,11 +225,12 @@ def main(seconds, fresh=False):
                 z = A['cells'][c][0]; A['visits'][c] += 1; t = {c: A['tried'].get(c, set())}
                 if random.random() < TOUR:
                     areas = {q for q in A['ways'].values() if q[0] == 'S'}; rank = lambda k: (k[0], int(k[1], 16).bit_count())
+                    known = collections.Counter(k[2] for k in A['cells'] if k[0] == 'S')            # places seldom seen come first
                     ks = sorted({k[:2] for k in A['order']}, key=rank)[-4:]; from_ = {}                 # the furthest points of the story: (step, flags)
                     for k in A['cells']:
                         if (k[4], k[6]) in ks and k[0] in ('S', 'N') and k[5] < 4: from_.setdefault(((k[4], k[6]), k[5]), []).append(k)
                     if from_ and areas:
-                        w, q = min(((w, q) for w in from_ for q in areas), key=lambda e: (A['tours'][e] - (e[1][2][:2] in KEY) - .8 * ks.index(e[0][0]) / len(ks), random.random()))
+                        w, q = min(((w, q) for w in from_ for q in areas), key=lambda e: (A['tours'][e] - (e[1][2][:2] in KEY) - .8 * ks.index(e[0][0]) / len(ks), known[e[1][2]] * random.random()))
                         A['tours'][w, q] += 1; top = max(from_[w], key=lambda k: (sum(bytes.fromhex(k[7])), random.random()))
                         c = random.choice(from_[w] + [top] * len(from_[w])); z = A['cells'][c][0]; t = {}; tour = (q, policy(A, q, random))
             jobs.append(pool.apply_async(task, ((z, t, seed, 1 if z is None else 6, tour),)))

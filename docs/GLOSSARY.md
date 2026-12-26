@@ -14,7 +14,7 @@ The names in the first table, the town names and Priss's blunt way of speaking: 
 ## Chosen while translating (names accepted by the user on 2026-12-25)
 | English | Who or what |
 |---|---|
-| Cadillacs | gang in the Slums; hideout / hangout |
+| Cadillacs | gang in the Slums; always "hideout" (Japanese has two words for it) |
 | Wenly Kim | their boss, really a Boomer |
 | John, Yuko, Keith, Mick, Alex | victim, his girlfriend (the client), his friends |
 | Dr. Bobstadter, DM Bio Lab | drug expert, friend of Sylia's father |

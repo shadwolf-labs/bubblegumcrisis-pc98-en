@@ -62,7 +62,7 @@ def slots(files=None):
         e = en[n]; w, h, free = win[n]; at = next(j for j, x in enumerate(k) if not re.fullmatch('(<CLS>)?', x) or len(k) == 1)
         if e.startswith('='): e = e[1:]
         else:
-            body = ''.join(k[at:]); pre = re.match(f'{MARK}*', body)[0]; post = re.search(f'{MARK}*$', body)[0]
+            body = ''.join(k[at:]); pre = re.match(f'{MARK}*', body)[0]; post = re.search(f'(?:/[/　]*(?=<))?{MARK}*$', body)[0].replace('　', '  ')      # blanks before the key mark place it
             e = pre + (e if free else wrap(e, w - 2 if w > 50 else w, n in ARTICLES)) + post
         for page in re.split('<CLS>|<W>|<K>', e):
             ls = page.split('/')

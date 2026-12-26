@@ -1,0 +1,13 @@
+DISK/
+np2/
+next/
+*.bat
+work/
+captures/
+*.d88
+*.fdi
+*.ROM
+*.rom
+xdelta3.exe
+__pycache__/
+rom/

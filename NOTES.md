@@ -1,0 +1,59 @@
+# Technical findings (feasibility study, 2026-12-25)
+Marked **[proved]** = checked on the data or in the simulator, **[likely]** = strong inference, **[open]** = unknown.
+
+## Disks
+- DISK/Bubblegum_Crisis_1.d88 and _2.d88, both in the drives from the start (disk 1 boots). Standard layout, no bad or odd sectors.
+  No copy protection seen; the game runs from these images [proved in the simulator as far as the towns].
+- dos62.fdi, next/ (another emulator) and np2/ (Neko Project II with ROMs) came with the package. np2.bat starts a different game (Rusty).
+- No file system. The game is a direct conversion of the PC-88 version: each PC-98 disk holds two PC-88 disks ("sides"), each with its
+  own numbered file index. Layout and arithmetic: tools/disk.py.
+- Program: tracks 110-113, loaded to segment 0300h, identical on both disks. Tracks 115-151 are blank on both (about 246 KB each).
+- Saves: slot 1 went to disk 1, track 50, sector 25 [proved]. Slot 5 = track 51, sector 3 [proved]. Loading works, also after a restart.
+  **The supplied disk 1 already holds someone's five saves** (days 1, 2, 3, 4, 4) [proved]: handy for testing later scenes. The English disks
+  inherit them, so every slot shows as used (red); saving simply overwrites one.
+- Files 108-167 exist on both disk 1 side 1 and disk 2 side 0. Which copy the game reads is [open]: build.py translates every copy
+  whose text is known, so check that nothing stays Japanese.
+
+## Program and script engine
+- The program interprets script files (loaded to 1000:D000). Commands 01-08 and C0-DA; jump table at 0300:166B; handlers and
+  argument counts: tools/script.py. It decompiles all 101 script files without an unknown command [proved].
+- Command C0 = print text up to an end byte. 1D10 = the text loop, 1917 = evaluate an expression, 3365 = load a file by number.
+- Bytes behind the last command of a script file are leftovers of older versions (cut-off sentences): not used.
+- Machine memory: the game stays below 20000h in every scene run so far [proved for intro, office, first town].
+
+## Text
+- **1,817 texts, 1,539 different, about 38,000 characters**, uncompressed. Own code, one byte for kana (tools/text.py), which is
+  why a normal Shift-JIS search finds nothing. Drawn with the machine's own characters (text screen), so no font work.
+- Dialogue window: 31 kanji = **62 half-width letters wide, 7 lines** [proved]. Other windows (intro, profiles, place name) have their own
+  size: variables C07C-C07F = x, y, width, height.
+- One sentence is usually spread over several consecutive texts, one per line. The first line starts with the speaker's name and 「,
+  the next ones with four full-width spaces.
+
+## English [proved in the simulator]
+- tools/english.asm, 0300:3500 (free space in the program), four small patches in the text loop. In a script, a slot becomes
+  `E6 number`, padded to its old length; the English text sits in a bank loaded from disk 1, track 115 on, to 20000h at start-up.
+- Traps: letters past column 62 stay on the screen for good (build.py refuses them, but only knows the big window's width).
+  A Japanese line that is exactly full wraps by itself; an English one needs its own `/`. So: put `/` at the end of a continued line.
+- The bank assumes 384 KB of memory or more. The PC-98 minimum the game was sold for is [open]; check the manual.
+- An empty English text prints nothing: whole paragraphs can go into the first slot, with the others left empty.
+- Menus that show digits ("１：プリス") are single texts, too; "＊：ネネ" means Nene can't be chosen yet.
+
+## Japanese in pictures (seen so far; the list is NOT complete)
+- Intro: the red line 「13地区Bブロック ヴーマ出現」 ("District 13, Block B: Boomer sighted").
+- Top bar: 日目 ("Day n") next to the day number.
+- Faces, the title, "MEGATOKYO 2033", names under the portraits: already in Latin letters. The first screens of the five towns have no
+  readable Japanese signs. Building interiors, the ending and disk 2's picture files (230-253) are unchecked.
+- Picture format: compressed, own commands (D2 unpacks; C8/CF/D0 draw) [open: write the decoder and packer].
+
+## Simulator and emulator
+- sim.py runs the real program code: `sim.py x en1 en2 run:2900 key:N1 key:N3 key:Space run:200 shot:a`. Keys are the number pad (4/6 walk,
+  digits choose), Space talks/continues, Esc returns to the office. No sound, timing not real, vertical text position approximate.
+- **Real emulator: tools/emu.py** (from Harlock; own hidden desktop "bgc98_capture", private Neko Project 21/W in captures/np21w) [proved].
+  The original and the trial disks run with no sound board, 26K (SND=2) and 86 (SND=4); no disk error like Harlock's.
+  Also runs as a PC-9801VM, clk_mult 4, no extra memory (opening dialogue only). Sound itself has not been listened to.
+- Quick start: `wait:9 key:Space wait:1.5` = start menu (Space skips the 40 s intro). `key:N1` = new game, `key:N2` then N1-N5 = load.
+  New game: N3 = Linna, then Space 7 times (1.5 s apart) to the office menu: 1 go out, 2 review, 3 change, 4 save, 5 load.
+  Save = N4, Space (write-protect reminder), slot number. Go out = N1, then town 1-5. Esc in a town = back to the office.
+- tools/diskdiff.py shows which sectors a run changed; tools/contact.py joins screenshots.
+- np2/np21.ini here is set to pc_model VM, clk_mult 2, SNDboard 4: a hint at settings that worked for whoever made the package.
+- Manual (24 pages, scanned): https://archive.org/details/Bubblegum_Crisis_Crime_Wave_Manual

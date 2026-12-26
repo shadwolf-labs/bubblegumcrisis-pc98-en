@@ -69,3 +69,16 @@ Marked **[proved]** = checked on the data or in the simulator, **[likely]** = st
 - tools/diskdiff.py shows which sectors a run changed; tools/contact.py joins screenshots.
 - np2/np21.ini here is set to pc_model VM, clk_mult 2, SNDboard 4: a hint at settings that worked for whoever made the package.
 - Manual (24 pages, scanned): https://archive.org/details/Bubblegum_Crisis_Crime_Wave_Manual
+
+## Playing the game automatically (tools/play.py, explore.py, unseen.py, testsave.py)
+- play.py drives the simulator one player decision at a time (page mark, number, street step). explore.py runs it on all cores, keeps every state it has not
+  seen, learns the ways between places and at each new story point visits every place with every character. unseen.py lists texts never shown;
+  testsave.py turns any reached story point into a save slot for the real emulator.
+- The mini-game and the four fights are not played but decided at random (ENDS in play.py), because the explorer cannot fight. Everything before and after is real.
+- Story counters besides the flags: b(5) who was asked about the vagrant, b(1f) talks with Leon, b(34)/b(35)/b(36) day 6, b(3c)/b(17) doors armed in the Genom building.
+
+## Dead ends in the original game (not caused by the translation; scripts unchanged)
+- **Day 2:** the drunk at the yakitori bar (script 155, person 3, tells of "research on drugs") sets flag b, which needs no earlier clue. While flag b is set and
+  flag a is not, Leon (133), the office (110) and the corridor (132) no longer give their parts of the story, so flag a can never be set and day 2 cannot be finished.
+  Proved on the original Japanese disks in the simulator: same state, with flag b Leon never sets flag d, without it he does.
+- **Day 2, can be undone:** b(5) is also changed by the quiz man (154) and at the aerobics class (99); a wrong value stops the vagrant questions from adding up to 7.

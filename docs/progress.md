@@ -20,8 +20,10 @@
   Outside the text slots every one of the 101 script files is byte-identical to the original.
 - Seen in the emulator: intro (most of it), opening scene, office menu, start of Central, loading all five saves, case review
   with both articles, ID cards, place names of days 1, 2 and 4 as far as visited.
-- Fixed: a disk read crossing a 64 KB memory line damaged the text bank loading (the disk hardware can't do it). english.asm and build.py now
+- Prevented: a disk read crossing a 64 KB memory line could have failed on a real PC-98 (the disk hardware can't do it; no failure was seen in the emulator). english.asm and build.py now
   avoid it, and the simulator stops if it ever happens again.
 - Not seen on screen yet: most town and interior dialogue, hospital, radio show, fights, ending, credits, place names of the other days.
-  The final build ran without a sound board; the build just before it (one prompt different) also ran with 26K and 86.
+  With 26K and 86 boards: only loading a save, office and Slums.
+- All five towns open and return to the office cleanly. Place names are printed over the old one, so they are padded to 11 letters.
+- Known flaw: the last letter of "Residential" touches the frame of the top bar; fix with milestone 4 (move its cursor from column 33 to 32).
 - Next: milestone 4 (pictures: intro line, "Day", the two article headlines, credit line), then the play-through.

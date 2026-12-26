@@ -6,7 +6,7 @@
 5|1. Start a new game//2. Load a saved game
 6|SAVE SLOTS  (blue = empty, red = used)
 13|   This loads a saved game./   Choose a slot on the number pad./   Press 0 to start from the beginning.
-14|Office
+14|=Office     
 22|Which of the Knight Sabers will you play as?//1: Priss     *: Nene     3: Linna     4: Sylia
 # --- chapter 1: Nene is missing
 23|Sylia: "I called you all here because we have a new job request. But... Nene isn't here. I wonder what's keeping her. Priss, do you know anything?"
@@ -225,7 +225,7 @@
 230|Nene: "Before that, I'm going to Schneider's room."
 231|Nene: "Schneider's room is in Block B in Junk Town."
 232|Nene: "I'm going to save Schneider. I'm going to Genom."
-# --- office menu
+# --- office menu (place names in the top bar are padded: they are printed over the old one)
 233|  What will you do?/      1: Go out/      2: Review the case/      3: Change character/      4: Save/      5: Load
 234|If there is a write-protect tab on disk A,/please remove it.
 235|This saves your current game./Which slot do you want to use?     1-5/(0 = back to the main menu)
@@ -236,11 +236,11 @@
 240|Nene isn't here.
 241|Nene is busy analyzing the data.
 242|***  Which district do you want to go to?  ***/      1: Central/      2: Junk Town/      3: Slums/      4: Residential/      5: Downtown/(You are in Sylia's Building, Downtown.)
-243|Central
-244|Junk Town
-245|Slums
-246|Residential
-247|Downtown
+243|=Central    
+244|=Junk Town  
+245|=Slums      
+246|=Residential
+247|=Downtown   
 # --- intro
 248|"Schneider,
 249|Boomers have appeared!"
@@ -281,7 +281,7 @@
 284|She dreamed of being a top dancer,
 285|but now works as an aerobics instructor.
 286|Cheerful, outgoing and a superb athlete.
-287|She also works part-time as a DJ at MTB, a TV station.
+287|She also DJs part-time at MTB, a TV station.
 288|Nene Romanova    Age 19
 289|She works in the AD Police offices.
 290|A brilliant hacker. Sylia saw her talent

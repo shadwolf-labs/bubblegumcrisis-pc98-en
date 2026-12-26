@@ -35,6 +35,7 @@ class Sim:
         if no==0x1b:
             cx,dx,bx=(u.reg_read(r) for r in(UC_X86_REG_CX,UC_X86_REG_DX,UC_X86_REG_BX)); a=(u.reg_read(UC_X86_REG_ES)<<4)+u.reg_read(UC_X86_REG_BP)
             f=ax>>8; d=ax&3
+            if f&0xf in(5,6): assert a>>16==(a+bx-1)>>16,('disk access crosses a 64 KB line',hex(a),hex(bx))
             if f&0xf==6: b=s.sec(d,cx&255,dx>>8,dx&255,bx); u.mem_write(a,bytes(b)); s.log.append(('R',d,(cx&255)*2+(dx>>8),dx&255,bx//256,hex(a)))
             elif f&0xf==5: s.log.append(('W',d,(cx&255)*2+(dx>>8),dx&255,bx//256,hex(a))); t=(cx&255)*2+(dx>>8); o=(3328+(t-1)*6656 if t else 0)+((dx&255)-1)*256; s.dk[d][o:o+bx]=u.mem_read(a,bx)
             u.reg_write(UC_X86_REG_AX,ax&255); u.reg_write(UC_X86_REG_EFLAGS,fl&~1)

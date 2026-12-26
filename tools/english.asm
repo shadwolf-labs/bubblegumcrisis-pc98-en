@@ -53,7 +53,13 @@ start:  sti
         inc cl
         mov ax, es              ; next 1A00h bytes
         add ax, 1A0h
-        mov es, ax
+        mov dx, ax              ; a disk read must not cross a 64 KB line (the disk hardware can't):
+        and dx, 0FFFh           ; nine tracks per 64 KB, then on to the next one (build.py: CHUNK)
+        cmp dx, 1000h-1A0h
+        jbe .fits
+        or ax, 0FFFh
+        inc ax
+.fits:  mov es, ax
         jmp .trk
 .done:  push cs                 ; as the boot sector left it: nothing in the start-up code uses the old values
         pop es

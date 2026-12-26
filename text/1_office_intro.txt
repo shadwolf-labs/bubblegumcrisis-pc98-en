@@ -1,0 +1,503 @@
+# Paragraph number (see work/scenes.txt, made by tools/scenes.py) | English. How it is read: tools/build.py.
+# --- street, start menu, saving
+2|"Um, excuse me... Oh. Never mind..."
+3|"Hey, got a second? ...Hey! ...HEY, you!"
+4|            Returning to the office.
+5|1. Start a new game//2. Load a saved game
+6|SAVE SLOTS  (blue = empty, red = used)
+13|   This loads a saved game./   Choose a slot on the number pad./   Press 0 to start from the beginning.
+14|Office
+22|Which of the Knight Sabers will you play as?//1: Priss     *: Nene     3: Linna     4: Sylia
+# --- chapter 1: Nene is missing
+23|Sylia: "I called you all here because we have a new job request. But... Nene isn't here. I wonder what's keeping her. Priss, do you know anything?"
+24|Priss: "Why the hell would I know? She's probably messing with some computer again, playing hacker. What'd she call it, cyberspace? I bet she's floating around in there right now, looking for data."
+25|Linna: "She's not like you, Priss. Nene's a serious girl. She's never once been late because she was 'busy with rehearsal' like our queen of rock here."
+26|Priss: "Oh yeah, Linna? You've been late too, because you were 'busy' with that part-time DJ gig of yours."
+27|Sylia: "That's enough, both of you. What good is fighting? You know the Eleven Rules of the Knight Sabers: we can't take a job unless every member agrees. Without Nene, we can't even decide whether to accept this one."
+28|Priss: "All right, Sylia, I get it. Then let's quit waiting and go find her. Nene works for the AD Police, right? Let's go ask them what's up. Uh... where was the AD Police again?"
+29|Sylia: "AD Police headquarters is in Central. I believe it's near a coffee shop called Floria... If you can't find it, ask at the coffee shop."
+30|AD Police headquarters is in Central.
+31|Have you been to the AD Police?
+32|Sylia: "What could make her take a vacation out of the blue? Linna, did Nene say anything to you? And who is this Schneider?"
+33|Linna: "Not a word. She never mentioned a vacation. But she did tell me about Schneider. She looked up to him, like a big brother. I think she was really attached to him.
+34|+Nene reminded him of his little sister, I heard. He died in the line of duty not long ago. He was a powered suit trooper with the AD Police, and a Boomer got him. Nene took it hard. She kept saying he couldn't be dead..."
+35|Priss: "Yeah, she told me too. She was on the radio that day. She had to watch him get hit, right in front of her. No wonder she's a wreck."
+36|Sylia: "I see... Perhaps she's shut herself in her room, getting over the loss of this Schneider. Let's go to her place in Junk Town and see how she is."
+37|Nene's room is in Junk Town.
+38|Nene isn't in her room, either.
+39|Sylia: "Where could Nene have gone?"
+40|Linna: "That's strange. It's not like her to go off without telling anyone. But if you ask me where she went..."
+41|Priss: "Hey, let's ask your brother Mackie, Sylia. He and Nene get along great. Maybe he knows something."
+42|Sylia: "Good idea. Mackie might know. But where is he? At the game arcade again, I suppose. Honestly, every spare minute he has goes into those games.
+43|+If he has that much free time, I wish he'd work on our powered suits. He is the Knight Sabers' mechanic, after all."
+44|Linna: "Never mind that, Sylia. So Mackie's at the arcade? Then let's go there and ask him where Nene went."
+45|Sylia: "The guard of this building may know where Mackie went."
+46|Let's go and ask the guard about Mackie.
+47|Mackie should be at the game arcade.
+48|Sylia: "The guard says Mackie was with Nene yesterday. I wonder if that has something to do with her disappearance."
+49|Linna: "Yeah, Mackie may know something. If we find him, we might find out where Nene is."
+50|Sylia: "A boy at the arcade told us Mackie is at school. Honestly, that brother of mine. Always playing games."
+51|Priss: "Save the lecture, Sylia. Let's just find him. School, huh? Mackie goes to that technical high school, right? What part of town is it in?"
+52|Sylia: "Downtown. I don't remember exactly where. There was a girls' school nearby, I do recall that much..."
+53|Linna: "Oh, this is driving me crazy! Let's just go. Once we're out on the street, we'll find it somehow."
+54|Mackie has gone to the arcade to play games. Let's go back to the arcade.
+55|Nene is on the 5th floor of a building Downtown./Let's go there right away.
+56|It looks like Nene will be all right. She is in the medical center in Central. Let's go and see her.
+57|Nene hasn't regained consciousness yet. Let's go back to the medical center.
+58|Let's go to the medical center in Central.
+59|You have obtained a clue.
+60|Sylia: "Let's call it a day./    Good work, everyone. See you tomorrow."//1. Save/2. Continue without saving
+61|This saves your current game./Which slot do you want to use?     1-5/(0 = continue without saving)
+62|The save failed.
+63|DISK ERROR
+# --- chapter 2: the Cadillacs murders
+64|Nene: "I'm sorry I worried you all. I won't run off on my own again. I just couldn't believe that Schneider was dead."
+65|Linna: "So you hacked into the AD Police network to find out how he died. And? Did you get the data, Nene?"
+66|Nene: "Well, like I said at the hospital, a watchdog program stopped me halfway, so I couldn't get all of it. What I did get should be on this data cartridge."
+67|Sylia: "Then we're finally all here. The Knight Sabers have had a job request, and we must decide whether to take it. First, let me explain. There's a gang called the Cadillacs. Lately, its members have been getting murdered, one after another."
+68|Priss: "The Cadillacs? I know them. Some of my fans are in that gang. They come to my gigs in matching leather jackets. They've gotten big fast. There were some ugly rumors, too.../    Word is they're into drugs."
+69|Sylia: "So it seems. One of the murdered Cadillacs was a boy named John, and his girlfriend is our client. She wants us to find whoever killed him."
+70|Priss: "But what about Nene's thing, Sylia? It mattered so much to her that she went behind our backs."
+71|Sylia: "We'll do both at once. Nene, you and Mackie analyze the data cartridge you got. Priss, Linna and I will look into the murder."
+72|Nene: "Thank you, Sylia. The analysis will take a little time. I should have something for you tomorrow."
+73|Linna: "That's our Sylia! So where do we start?"
+74|Sylia: "First we talk to our client, John's girlfriend Yuko. She may know something. She'll be in the chapel at the girls' high school."
+75|The girls' high school is Downtown, right next to Mackie's school, apparently.
+76|According to Yuko, John was killed because he had found out some secret.
+77|Sylia: "And that secret is why the Cadillacs are being killed. I wonder if it has to do with the rumor that the Cadillacs are pushing drugs."
+78|Linna: "What kind of drugs, Sylia? Narcotics? I've heard something like that's been going around lately..."
+79|Sylia: "Something like narcotics. On the street it's called K2. I read about it in the newspaper. It seems to be spreading like wildfire."
+80|Priss: "K2, huh? Sylia, let's search John's room. We might find a lead there. Yuko said his room's in the Residential district, right? Come on, let's go."
+81|John's room is in the Residential district.
+82|Did you search the room carefully?
+83|Let's take a closer look.
+84|Keep at it. There must be something.
+85|We found newspaper clippings in John's room.
+86|Sylia: "Newspaper articles... Why would he cut these out? The one about K2 I understand, but this one about a vagrant? What was something like this doing in John's room?"
+87|Linna: "A vagrant... Say, maybe the vagrant was buying K2 from John? I bet John was a K2 dealer. Then he double-crossed the Cadillacs... and they killed him for it."
+88|Priss: "Yeah, that sounds about right. The kid probably just got greedy for a second."
+89|Sylia: "Wait a moment, you two. We've only just begun. Let's look into it a little more before we jump to conclusions. Priss, you're friendly with Leon at the AD Police, aren't you? Could you go there and ask him about the vagrant?"
+90|Priss: "No way! Who's friendly with that guy? He says he's a fan and won't quit following me around, that's all."
+91|Linna: "Oh, come on, Priss. All you have to do is drop by and ask about the vagrant."
+92|Priss: "Easy for you two to say. It's not your problem. Fine, I'll go to the damn AD Police."
+93|You have obtained two clues.
+94|Let's go to the AD Police and gather information.
+95|Sylia: "Good work, Priss. What's this? A card? It looks like some kind of ID card. I wonder what it's for. But Priss, did you ask about the vagrant? You didn't? Please go back and ask."
+96|Priss: "The witness to that vagrant's suicide was John. That's way too neat to be a coincidence. John's mixed up in his death somehow."
+97|Sylia: "It would seem so. Did you find out anything else, Priss?"
+98|Priss: "The vagrant used to hang around the tunnel in Central. It's where all the vagrants get together. If we ask there, we might find out who he was."
+99|Sylia: "Good. Let's go to the tunnel in Central. And that card you picked up, Priss. I'll have Mackie find out what it's for."
+100|The vagrant was a regular at a yakitori bar/in the tunnel in the Slums.
+101|Sylia: "Let's go to that yakitori bar in the Slums and see what we can learn."
+102|So John did know the vagrant.
+103|Sylia: "They were discussing something, but what? Was John selling him drugs after all? Or did they have something else in mind?"
+104|Linna: "Maybe it's that big score John was talking about, the one Yuko told us about. Maybe the vagrant was in on it. And then... Hey, what if he didn't kill himself? What if he was murdered? It could be connected to John's death."
+105|Sylia: "That's possible. Connected or not, John was planning something. I think it's what he hinted at to Yuko. And the vagrant was certainly part of it."
+106|Priss: "So what now, Sylia? OK, John and the vagrant knew each other. But that gets us nowhere unless we know what they were cooking up."
+107|Sylia: "What John's plan was... Let's question the Cadillacs. If we learn what John was doing in the gang, that may give us a lead. So, Priss, would you go to the Cadillacs' hideout and ask around?"
+108|Priss: "Me again? Fine, I'm going. But how am I supposed to know where the Cadillacs' hideout is?"
+109|Sylia: "Go and ask at the AD Police. Leon should know."
+110|Let's go to the AD Police and ask where the Cadillacs' hideout is.
+111|Priss: "The Cadillacs' hideout is somewhere in the Slums. I couldn't find out exactly where."
+112|Sylia: "I see. In any case, let's go to the Slums and look for the Cadillacs' hideout."
+113|Priss: "I'm back, Sylia. John was sniffing around the gang, asking about K2. The others think that's what got him killed.
+114|+The rest of the dead guys were curious about K2, too. I bet John got hold of some kind of secret about it.
+115|+And there's one more thing that bugs me. They say their boss has been acting weird lately. He never used to be like that. Think it's got something to do with John?"
+116|Sylia: "The boss of the Cadillacs and K2... If the rumor is true and the Cadillacs are pushing K2, then their boss must be involved. The secret of K2... That may be the key to John's murder."
+117|Linna: "And then there's the vagrant... It must be how those four fit together: John, K2, the vagrant, and Wenly Kim, the boss of the Cadillacs."
+118|Sylia: "That's enough for today. We'll meet again tomorrow."//1. Save/2. Continue without saving
+# --- chapter 3: Sam Baker
+119|Sylia: "I wonder if Nene has finished the analysis. Let's go and see how she's doing."
+120|Mackie was bringing us the data cartridge,/but he seems to have wandered off somewhere.
+121|Sylia: "That boy... Somebody go and find Mackie, please."
+122|Sylia: "Nene, how did the data cartridge turn out?"
+123|Nene: "It's done. The intrusion countermeasures wiped out most of the data, but I saved whatever I could.
+124|+What I found is a keyword: K3. And it looks like Sam Baker, the maintenance man, can tell us why Schneider did something as reckless as facing a Boomer alone.
+125|+He was the only one in the AD Police dock that day. That's all I could find out."
+126|Sylia: "Well done. K3... It sounds as if it's related to K2, but why would that keyword be in the AD Police data network?
+127|+If it's connected to Schneider's death... K2 and K3. We'll have to find out what links the two."
+128|Nene: "Sylia, I'd like to go and ask Sam Baker about Schneider..."
+129|Sylia: "All right. Where is Sam?"
+130|Nene: "I had the AD Police look him up. He lives in the Residential district."
+131|Let's ask around in the Residential district.
+132|There's an information center in the Residential district. Why not try asking there?
+133|Sam lives on the floor below the information center./Let's hurry and ask him about Schneider.
+134|Sam sent us away.
+135|Sylia: "I see. So Schneider is..."
+136|Nene: "I knew it. Schneider is alive!"
+137|Sylia: "That name in the newspaper article, Bobstadter... I thought it sounded familiar. He was a friend of my father's. I'll go and see him."
+138|The DM Bio Lab is in Central./It should be close to the AD Police...
+139|Sylia: "Let's stop here for today. See you tomorrow."//1. Save/2. Continue without saving
+# --- chapter 4: Wenly Kim
+140|Sylia: "So it was Gregory who had Schneider kidnapped."
+141|Nene: "Sam was just scared. He did what he was told."
+142|Linna: "What we need to know is how K2 and K3 are connected."
+143|Priss: "I'm gonna go see the boss of the Cadillacs, Wenly Kim."
+144|Well? Have you been to the Cadillacs' hideout?
+145|Priss: "Looks like nobody knows where the boss is. Oh, sorry, it's time for my gig! Gotta run!"
+146|Sylia: "Priss, isn't your gig about to start?"
+147|Sylia: "Well done, Priss. That's enough for today. Go home to your trailer and get some rest."
+148|Wenly Kim is said to be/at the Cadillacs' hangout./Let's hurry!
+149|"Kim isn't there? Stake out the Slums and you'll run into him sooner or later."
+150|Kim was a pawn of the Boomers.
+151|Sylia: "Let's take Kim down. Then we may learn something."
+# --- chapter 5: Genom
+152|Sylia: "The boss of the Cadillacs was a Boomer. So it was Genom that was behind K2 all along."
+153|Priss: "Yeah, no doubt about it. Genom's running K2."
+154|Nene: "Does it have anything to do with Schneider? I mean, Leon saw Schneider fighting with one of the Cadillacs."
+155|Linna: "Genom was using the Cadillacs to raise money. K2 was where the cash came from."
+156|Sylia: "In that case, Schneider and Genom are connected. Leon saw him fighting with one of the Cadillacs, after all... But is he really alive?"
+157|Nene: "You're wrong! Schneider would never... Genom killed his little sister! Even if he is alive, there's no way he'd ever work for Genom!"
+158|Priss: "Maybe Genom's using him somehow, whether he likes it or not."
+159|Sylia: "That could well be."
+160|Sylia: "Dr. Bobstadter promised me his findings today. I'll go to his lab."
+161|The lab is in Central.
+162|Sylia: "Now I understand. K2 is K3, the keyword on the AD Police data cartridge, turned into a street drug. The vagrant was the man who developed K3. His name was Dr. Goedel."
+163|Nene: "But why is the name K3 in the AD Police data bank? Oh, I know! It's Genom that's selling K2, right? So there must be a Genom agent inside the AD Police!"
+164|Linna: "Nene, Sam the maintenance man set Schneider up because Gregory told him to, right? Couldn't Gregory be the Genom agent?"
+165|Priss: "Sylia, what's this 'rejection' thing Dr. Bobstadter was talking about?"
+166|Sylia: "Rejection is what happens when the body fights off an artificial organ. K3 can suppress it. It's very valuable in medicine, but if it were used for weapons, too..."
+167|Nene: "There's even more you could do with it. Like... a human being with the fighting power of a Boomer."
+168|Priss: "Hey. Leon said Schneider was fighting with the Cadillacs. You don't think..."
+169|Nene: "Stop it, Priss! That can't be! He'd never become one of Genom's pawns!"
+170|Sylia: "You're right. We don't even know yet if Schneider is alive. Let's visit this Okada that Dr. Bobstadter told us about. The ID card we found should get us into the Genom building."
+171|The ID card should get us into the Genom building.
+172|Okada was killed by Gregory.
+173|Sylia: "Gregory said something troubling as he left. That he'd have K3 soon. And that Schneider is alive."
+174|Nene: "They're holding Schneider prisoner!"
+175|Sylia: "Now the pieces are falling into place. Gregory is behind all of this. He infiltrated the AD Police to develop a new weapon, and kidnapped Schneider, making it look like an accident."
+176|Priss: "OK, so that's why they grabbed Schneider. But why'd they kill John?"
+177|Sylia: "Because of K3. John got to know the vagrant, or rather Dr. Goedel, and I think he got hold of something to do with K3. That made him a target for Genom."
+178|Linna: "Gregory said he'd have the secret of K3 soon, didn't he? So they don't have it yet. If John had gotten the secret of K3, where is it now?"
+179|Sylia: "That's what we have to find out."
+180|Sylia: "We're almost there. Let's keep going./    That's all for today. See you tomorrow."//1. Save/2. Continue without saving
+# --- chapter 6: Keith
+181|Sylia: "The drug Dr. Goedel developed, stronger than K2... So that was K3."
+182|Priss: "John tried to sell K3 to his boss, and Genom wiped him out instead. That's gotta be it."
+183|Sylia: "Where could John have hidden the K3?"
+184|Linna: "Oh, look at the time! Oh no, I've got to get to my DJ job. Sorry, everyone!"
+185|Nene: "Where is that station, anyway?"
+186|Linna: "It's called MTB. It's in Central."
+187|Sylia: "What's the matter, Linna? Did you forget where you work? It's in Central."
+188|Linna is going to her DJ job.
+189|Sylia: "...I see. So he said he was a friend of John's."
+190|Priss: "I bet that kid's got the secret of K3."
+191|Sylia: "Of course. If he's a friend of John's, Yuko may know him. Let's go to the chapel and ask."
+192|Yuko is at the girls' high school Downtown.
+193|Yuko's room is in the Residential district.
+194|If there was a photo, let's have Yuko look at it.
+195|Linna: "This boy Keith must be the one with the secret of K3."
+196|Sylia: "Linna, the TV station called. They want you there right away."
+197|The TV station called for Linna. They want her there right away.
+198|"The tunnel... But there's more than one of those..."
+199|"Linna, the TV station called. They want you there right away."
+200|"Isn't that high school Downtown?"
+201|"There was a room like that in a building in Central."
+202|"A construction site? There are a lot of those in the Slums."
+203|"Information? Maybe the information center in the Residential district."
+204|"It's Junk Town! Linna, find him, quick!"
+205|"Keith is somewhere in Junk Town."
+206|Linna: "We did it! We've got the data on K3!"
+207|Sylia: "So this is K3... Thank goodness Genom didn't get it."
+208|Priss: "What kind of weapon was Genom gonna build with this?"
+209|Sylia: "From the way Gregory talked, they must be quite far along with it."
+210|Priss: "Then what are we standing around for? Sylia, let's hit the Genom building!"
+211|Nene: "I just know Genom is holding Schneider."
+212|Sylia: "Patience. We go into the Genom building tomorrow morning at ten."
+213|Priss: "Great... and how are we supposed to get in?"
+214|Nene: "With this. The ID card we found in Dr. Okada's lab. It turns out it's a VIP card."
+215|Linna: "I get it! So we can just walk in through the front door!"
+216|Sylia: "Exactly. That's all for today. See you tomorrow."//1. Save/2. Continue without saving
+# --- chapter 7: the Genom building
+217|Sylia: "The time has come. We're going deep into the Genom building."
+218|Priss: "Let's get moving! I'm gonna beat that bastard Gregory to a pulp."
+219|Linna: "Wait. Four of us would look suspicious. I'll go in alone."
+220|Linna: "They got me. I'm going back in."
+221|"What's wrong? Go to the Genom building."
+222|Linna: "Schneider... I saw him after the fight./    Nene, he's alive!"
+223|Sylia: "Good. It's my turn now. But first, I'll go to the chapel and tell Yuko what we've learned."
+224|Sylia: "I'm off, then. I'll make them pay for John."
+225|Sylia: "I'm off, then. They will pay for John, I promise."
+226|Sylia: "Nene... Gregory said something before he died. Schneider is being used in some terrible plan."
+227|Nene: "Sylia, let me go. I want to save Schneider."
+228|Sylia: "It's very dangerous that deep inside Genom./    I can't let you go alone."
+229|Nene: "I don't care. Not if it's for Schneider."
+230|Nene: "Before that, I'm going to Schneider's room."
+231|Nene: "Schneider's room is in Block B in Junk Town."
+232|Nene: "I'm going to save Schneider. I'm going to Genom."
+# --- office menu
+233|  What will you do?/      1: Go out/      2: Review the case/      3: Change character/      4: Save/      5: Load
+234|If there is a write-protect tab on disk A,/please remove it.
+235|This saves your current game./Which slot do you want to use?     1-5/(0 = back to the main menu)
+236|The save failed./Returning to the menu.
+237|This loads a saved game./Which slot do you want to load?    1-5/(0 = back to the main menu)
+238|    Who will you play as?//1: Priss     2: Nene     3: Linna     4: Sylia
+239|    You can't change characters here.
+240|Nene isn't here.
+241|Nene is busy analyzing the data.
+242|***  Which district do you want to go to?  ***/      1: Central/      2: Junk Town/      3: Slums/      4: Residential/      5: Downtown/(You are in Sylia's Building, Downtown.)
+243|Central
+244|Junk Town
+245|Slums
+246|Residential
+247|Downtown
+# --- intro
+248|"Schneider,
+249|Boomers have appeared!"
+250|"Understood.
+251|I'm on my way to the dock."
+252|Schneider       Age 28
+253|AD Police commander. Lost his sister to a Boomer.
+254|"Sam, where are
+255|the other pilots?"
+256|"Uh... well, sir...
+257|They've already left!"
+258|Sam Baker        Age 18
+259|AD Police maintenance man.
+260|He services the powered suits.
+261|"What?!
+262|Without my orders?"
+263|"Mr. Gregory ordered them
+264|to District 13, Block B."
+265|"That's ridiculous!
+266|I'm the one in command!"
+267|"Gregory... What the
+268|hell is he up to?!"
+269|"Schneider!? Something's wrong.
+270|You keep missing your chances to hit back.
+271|This isn't like you at all!!"
+272|Priss            Age 20
+273|A rock singer who plays the live clubs.
+274|At night she tears through the city on her bike.
+275|Tough and hot-tempered, but with a soft heart.
+276|Leon of the AD Police is her biggest fan.
+277|Sylia Stingray   Age 23
+278|Owns a fashion building and runs its lingerie shop.
+279|Her father, a scientist, developed the Boomers.
+280|He was murdered by Genom, who wanted to misuse them.
+281|She formed the Knight Sabers to avenge him.
+282|She and her brother Mackie live on the top floor.
+283|Linna Yamazaki   Age 21
+284|She dreamed of being a top dancer,
+285|but now works as an aerobics instructor.
+286|Cheerful, outgoing and a superb athlete.
+287|She also works part-time as a DJ at MTB, a TV station.
+288|Nene Romanova    Age 19
+289|She works in the AD Police offices.
+290|A brilliant hacker. Sylia saw her talent
+291|and made her a Knight Saber.
+292|Bubbly and trendy, but a romantic at heart?
+# --- ending and credits
+293|"Huh?!
+294|You're... Nene! Is that you, Nene?! What am I doing here...?!"
+295|"S-Schneider?! You're awake!"
+296|"I can't remember... Why is my body like this...?"
+297|"Aaah!!"
+298|"NENE!!"
+299|"SCHNEIDER!!"
+300|      Based on
+301|  the anime video series
+302|  BUBBLEGUM CRISIS
+303| Concept & Story
+304| Toshimitsu Suzuki
+305|      Director
+306|   Nobuko Narita
+307|     Screenplay
+308| Takeshi Minakawa
+309|  Character Design
+310|   Kenichi Sonoda
+311|  Guest Characters
+312| Kazuaki Kozutsumi
+313|    Set Design
+314|  Kenji Takahashi
+315| Animation Director
+316|     Animation
+317|   Hideaki Ishii
+318|   Yasuko Ogiwara
+319|   Arito Kameda
+320| Yukihiko Shirasaki
+321|   Kenji Takahata
+322|   Main Program
+323|       A. REY
+324|    Sub Program
+325|  Nobuhiro Koyama
+326|     Mamoru Sai
+327| Hiromasa Takahashi
+328|   Takeshi Fujii
+329| Takeshi Minakawa
+330|       Music
+331|       Itosu
+332|   Sound Effects
+333|      Yukiiko
+334|    Test Play
+335|   Naoki Suehisa
+336|  Package Artwork
+337|Sales and Promotion
+338|Victor Musical Ind.
+339|    Assistance
+340|       ARTMIC
+341|       Youmex
+342|    Production
+343|     Amorphous
+344|  Shinichi Uehara
+345|     MUSIC MODE
+# --- Central: main street, coffee shop, AD Police, jeweller
+346|"There's an information terminal to the left on this street. It might help you."
+347|"The medical center? It's on the 5th floor of a building on this main street."
+348|"The AD Police? Where was that again.../Ask the terminal. It might tell you something."
+349|"Hee hee... Was the information terminal any help?"
+350|"Coffee Shop Floria... the perfect place for a break on a business day. Meetings welcome, too."
+351|"Jewelry Roche Mary... Let us handle your collection of imitations of the world's finest gems."
+352|"GENOM... Genom offers you a new way of life."
+353|"The radio station that rocks you 24 hours a day with the latest music? Only MTB!/And would you believe it, we broadcast from a super-cool trailer!"
+354|"The AD Police, the citizen's friend. If you need help, please feel free to drop in."
+356|"Go for it, Knight Sabers!"
+357|"Do you mind? I'm busy."
+358|"You want something?"
+359|Waiter: "The AD Police? Go out the back door and you're there. I won't tell the boss, so go ahead and use it."
+360|"What can I get you?"
+361|"If you're not going to order, please leave."
+362|"Didn't you talk to me the other day?"
+363|"Have you got something against me?"
+364|"Welcome... Look, you can stay, but I wish you'd order something..."
+365|"Sorry. The boss caught me. You can't use the back door."
+366|"The vagrant who killed himself? He was a vagrant, so nobody knows where he lived.../<W>Let's see... There's a tunnel in Central where the vagrants live. You might find a lead there. Try asking the others here in the building, too."
+367|"The clinic? Go out that door into the hallway and turn right."
+368|"The Cadillacs? Leon knows all about them."
+369|"Lieutenant Gregory? I hear he's away on a business trip overseas."
+370|"Welcome."
+371|"How about one of these?"
+372|"It's not to your liking?"
+373|"Then how about this Genom ruby?"
+374|"Have you decided which one to buy?"
+375|"Oh my, you're buying your own engagement ring?"
+376|"For wedding rings, these holographic ones are all the rage right now."
+377|"Nene Romanova? Ah, the radio operator. Just a moment. Let me see... Nene's taken a week off. She hasn't been in."
+378|+"Where is she? Who knows. At home, maybe. Are you a friend of hers? If you see her, tell her we're all sorry about Schneider, and not to let it get her down."
+379|"You still haven't found Nene? That's odd. Where could she have gone?"
+380|"You found Nene? What, she's in the hospital? I hope she'll be all right."
+381|"If you have no business here, you can't come in."
+382|"Visiting hours are over. You can't come in."
+383|"You're here to see Leon? You know him? He got hurt on patrol. They're patching him up in the clinic here in the building.
+384|+You should still be able to see him. Go in through that door and look for the clinic."
+385|"Authorized personnel only beyond this point."
+386|"Say, aren't you Priss? Leon talks about you all the time./Could I have your autograph someday?"
+387|"So you found out about that vagrant? You should go to the tunnel in Central."
+388|"Hi, Priss. Here to see Leon? Go right in."
+389|"If you have no business here, you can't come in."
+390|"Did you find out about that vagrant? Sam? Now that you mention it, I haven't seen him lately."
+391|"The brass found out I've been helping you. I'm sorry, but I can't let you in anymore."
+392|"The kid in this photo? No, I don't recognize him."
+393|"Go for it, Knight Sabers!"
+394|"No, no. You can't come in without a reason."
+395|"Visiting hours are over."
+# --- Central: tunnel, Genom gates, elevators, hospital
+396|"People keep getting killed around here. It's dangerous, you know."
+397|"I'm homeless. I live right here."
+398|"We're not bothering anybody."
+399|"The vagrant who died? Ask the old man in the back."
+400|"The vagrant who killed himself? He used to come here a lot. I only knew him by sight, but...
+401|+There's a yakitori bar in the tunnel in the Slums. The owner said he knew him.
+402|+He was a regular there, it seems. Ask the owner. He might be able to tell you something."
+403|"Did you find out about that old guy who died?/If there's anything we can do, we'll be glad to help."
+404|"This isn't the only tunnel in town, you know."
+405|"A kid? I haven't seen one. Try asking the old man."
+406|"Give my regards to the owner of the yakitori bar."
+407|"This is the north gate of the Genom building. Please present your ID card."
+408|"Please go in."
+409|"This is the west gate of the Genom building. Please present your ID card."
+410|"Please state the laboratory and the person you wish to visit."
+411|"..............."
+412|"You're here to see Dr. Okada? Please go in."
+413|"Dr. Okada? Gregory?/There is no one by that name at Genom."
+414|"This is the south gate of the Genom building. Please present your ID card."
+415|"This is the east gate of the Genom building. Please present your ID card."
+416|"Beep beep beep. This ID number is no longer in use."
+417|"Beep......"
+418|"Please bring your ID card."
+419|"No one may enter without an ID card."
+420|"That ID card does not give you access."
+421|Entering the Genom building through the north gate.
+422|Entering the Genom building through the west gate.
+423|Entering the Genom building through the south gate.
+424|Entering the Genom building through the east gate.
+425|Which floor do you want?/Enter the floor number.  (2 to 9)
+426|Going to floor 9.
+427|Going to floor 8.
+428|Going to floor 7.
+429|Going to floor 6.
+430|Going to floor 5.
+431|Going to floor 4.
+432|Going to floor 3.
+433|Going to floor 2.
+434|"It seems to be locked."
+435|"This looks like the hospital's gallery."
+436|Which floor do you want?/Enter the floor number.  (1 to 9)
+437|Going to floor 1.
+438|"Hello."
+439|"What part would you like us to reshape?"
+440|"Someone as pretty as you hardly needs surgery, I would say."
+441|"Yes? Can I help you?"
+442|"The boss hasn't come back for three months, so I've just been sitting here the whole time."
+443|"THAT BOY? HE LEFT JUST NOW..."
+444|"......THERE IS NO ONE HERE RIGHT NOW."
+445|"......WE ARE CLOSED TODAY."
+446|"......GO FOR IT, KNIGHT SABERS."
+447|"This is the reception of Dr. Raine's Mind Hospital. We are being renovated, so only authorized persons may enter."
+448|"Nene Romanova? Her room is on the 7th floor."
+449|"Nene has already been discharged."
+450|"What's this? We're being renovated. Authorized persons only. Didn't they tell you at the reception?"
+451|"Keep your visit short. She's still unconscious. Her room? 7th floor."
+452|"Something seems to be troubling you. Feel free to talk to me about it."
+453|"I see. You want a new bike, but you don't have the money."
+454|"Is that really all you want?"
+455|"Nene, go easy on the hacking."
+456|"Hm? I see you have a problem of the heart."
+457|"Only when you lost him did you realize how much he meant to you."
+458|"If you believe he's alive, then search for him to the end."
+459|"Hmm, so you'd like to dance on Broadway?"
+460|"Try one more audition. If it still doesn't work out, come and talk to me again."
+461|"...It seems your worries are rather complicated."
+462|"Is that something that really matters to you?"
+463|Entering battle mode inside Nene's mind.
+464|In the hospital room, Nene's subconscious is being examined. There, she keeps reliving what happened in the network she was hacking, over and over, as if in an endless loop.
+465|You are now Nene, inside her own mind. Collect six data chips before the time runs out. If you don't get them all, you will have to start over.
+466|The examination of Nene's subconscious has been completed safely.
+467|"Even my computer's breaker didn't work!
+468|What in the world was Nene
+469|trying to hack into?"
+470|"Oh! She's waking up!"
+471|"Every...body...
+472|Where... am I?"
+473|"You idiot! Going off and pulling a crazy stunt!"
+474|"You're in Dr. Raine's Mind Hospital.
+475|Nene, will you tell us
+476|how this happened?"
+477|"Yeah...
+478|The thing is, I
+479|hacked into the
+480|AD Police network."
+481|"The AD Police? What for?"
+482|"I couldn't believe
+483|that Schneider
+484|was dead."
+485|"He isn't dead! He'd never
+486|do something that reckless
+487|all on his own..."
+488|"So you hacked in to see the records of the case."
+489|"Yes. But then I got lost
+490|and ended up in the core
+491|of the AD Police system."
+492|"And a strong anti-intruder program got you."
+493|"I think someone outside
+494|had a line in, spying
+495|on the AD Police data."
+496|"I picked up some data
+497|there. It should be on
+498|the data cartridge."
+499|"This cartridge, right?
+500|Nene, let me help you analyze it!"
+501|"OK, I'd like that,
+502|Mackie."
+503|"This is where you sign up for cold sleep./Let us send you into a peaceful slumber."
+504|"A Mr. Ricky has just been revived./Wouldn't you like to live in the future, too?"

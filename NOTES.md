@@ -25,15 +25,20 @@ Marked **[proved]** = checked on the data or in the simulator, **[likely]** = st
 - **1,817 texts, 1,539 different, about 38,000 characters**, uncompressed. Own code, one byte for kana (tools/text.py), which is
   why a normal Shift-JIS search finds nothing. Drawn with the machine's own characters (text screen), so no font work.
 - Dialogue window: 31 kanji = **62 half-width letters wide, 7 lines** [proved]. Other windows (intro, profiles, place name) have their own
-  size: variables C07C-C07F = x, y, width, height.
+  size: variables b(6c)-b(6f) (C07C-C07F) = x (half columns), y, width (full characters), height;
+  b(70), b(71) = cursor column and row. english.py reads them from the scripts and checks every text against the smallest window it appears in.
+- `<W>` waits for a key and then clears the window, so each block ending in it is its own page.
+- Paragraphs: tools/scenes.py joins consecutive texts, numbers them P1-P1160 and writes work/scenes.txt (Japanese, never commit). The English
+  goes in text/*.txt as `number|text`; how to write it: top of tools/english.py. b(n) is byte C010+n (b(3) = day, b(0) = story step).
 - One sentence is usually spread over several consecutive texts, one per line. The first line starts with the speaker's name and 「,
   the next ones with four full-width spaces.
 
 ## English [proved in the simulator]
 - tools/english.asm, 0300:3500 (free space in the program), four small patches in the text loop. In a script, a slot becomes
   `E6 number`, padded to its old length; the English text sits in a bank loaded from disk 1, track 115 on, to 20000h at start-up.
-- Traps: letters past column 62 stay on the screen for good (build.py refuses them, but only knows the big window's width).
+- Traps: letters past column 62 stay on the screen for good (english.py refuses them).
   A Japanese line that is exactly full wraps by itself; an English one needs its own `/`. So: put `/` at the end of a continued line.
+- A disk read must not cross a 64 KB line in memory: nine tracks go into each 64 KB (CHUNK in build.py, same rule in english.asm).
 - The bank assumes 384 KB of memory or more. The PC-98 minimum the game was sold for is [open]; check the manual.
 - An empty English text prints nothing: whole paragraphs can go into the first slot, with the others left empty.
 - Menus that show digits ("１：プリス") are single texts, too; "＊：ネネ" means Nene can't be chosen yet.
@@ -43,6 +48,7 @@ Marked **[proved]** = checked on the data or in the simulator, **[likely]** = st
 - Top bar: 日目 ("Day n") next to the day number.
 - Faces, the title, "MEGATOKYO 2033", names under the portraits: already in Latin letters. The first screens of the five towns have no
   readable Japanese signs. Building interiors, the ending and disk 2's picture files (230-253) are unchecked.
+- Case review: headlines of the two newspaper articles, "Day" on the place map.
 - Picture format: compressed, own commands (D2 unpacks; C8/CF/D0 draw) [open: write the decoder and packer].
 
 ## Simulator and emulator

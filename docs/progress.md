@@ -14,3 +14,14 @@
 - nasm and unicorn (simulator) are not installed on this computer; nothing in milestone 1 needed them.
 - Git repository created on this computer only, nothing pushed.
 - Next: milestone 2. The user approves the names; then the script in playing order.
+
+## 2026-12-25 Milestones 2 and 3: first full English draft
+- Finished: glossary, docs/SCENES.md, all 1,143 paragraphs in English, build by paragraph with automatic wrapping and width/height checks.
+  Outside the text slots every one of the 101 script files is byte-identical to the original.
+- Seen in the emulator: intro (most of it), opening scene, office menu, start of Central, loading all five saves, case review
+  with both articles, ID cards, place names of days 1, 2 and 4 as far as visited.
+- Fixed: a disk read crossing a 64 KB memory line damaged the text bank loading (the disk hardware can't do it). english.asm and build.py now
+  avoid it, and the simulator stops if it ever happens again.
+- Not seen on screen yet: most town and interior dialogue, hospital, radio show, fights, ending, credits, place names of the other days.
+  The final build ran without a sound board; the build just before it (one prompt different) also ran with 26K and 86.
+- Next: milestone 4 (pictures: intro line, "Day", the two article headlines, credit line), then the play-through.

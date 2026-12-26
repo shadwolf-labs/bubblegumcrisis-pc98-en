@@ -1,0 +1,259 @@
+# --- MTB station, DM Bio Lab
+505|"What's up? It's not Linna's DJ day today."
+506|"The AD Police? They're on this back street./Go left and you'll find the entrance."
+507|"Hi, Linna. What's up? Your DJ show isn't for a while yet./The AD Police? They're on this back street./Go left and you'll find the entrance."
+508|"This is a broadcasting station. No, no, you can't come in."
+509|"Linna, your DJ show is the day after tomorrow."
+510|"What? You're a friend of Linna's? Hmm... I'm sorry, but I'm just doing my job. I can't let you go any further."
+511|"Linna, hurry, hurry! You're on the air any second!"
+512|"Linna, did you find that boy?"
+513|"Oh, Linna. That boy called a moment ago."
+514|"He said he's in the tunnel. That was all he said."
+515|"He says he's at a high school now."
+516|"Linna, he says he's in a room with nobody in it, only computers."
+517|"It sounds like he's at some kind of construction site."
+518|"He said something about an information center. I wonder where that is."
+519|"It seems he's in Junk Town, where all the shops are."
+520|"Go for it, Knight Sabers!"
+521|"This is the AD Police."
+522|"It's MTB, the TV station. But you can't go in."
+523|"This is the DM Bio Lab."
+524|"This looks like some kind of laboratory."
+525|"This is Dr. Bobstadter's DM Bio Lab."
+526|"No entry unless you have business here."
+527|"The doctor doesn't see anyone without an appointment."
+528|"Miss Sylia? The doctor is expecting you./Please go in."
+529|"Dr. Bobstadter is busy with his research./I'm sorry, but he can't see you again today."
+530|"The doctor doesn't see anyone without an appointment."
+531|"Miss Sylia? But your appointment is tomorrow..."
+532|"Miss Sylia, always a pleasure to see you./The doctor is expecting you. Please go in."
+533|"The doctor is taking a nap./Please come back another day."
+534|"One moment, please. May I help you?"
+535|"Sylia, it's been a long time. You're all grown up."
+536|"K2? Ah yes, I've heard of it./It's better not to get too deep into drugs of that kind."
+537|"What's this article? The vagrant was a scientist, you say?/Hmm, where have I..."
+538|"I'll look into it. Could you come back in two days?"
+539|Bobstadter: "I found it. The vagrant was Dr. Goedel./    Years ago, he invented a drug that suppresses the body's rejection of foreign matter./    But the scientific world wouldn't listen, and he lost his position."
+540|Sylia: "And does that have something to do with K2?"
+541|Bobstadter: "The ingredients are very similar./    But K2 can't go so far as to suppress the rejection of foreign matter."
+542|Sylia: "Which means that K2 comes quite close to that drug..."
+543|Bobstadter: "Exactly. K2 is an incomplete compound of K3.<W>+...Come to think of it, Goedel had a partner in his research.<W>+What was the name...<W>+Okada! Yes, Dr. Okada!!/    He should be working in a laboratory that belongs to Genom now. If you ask him, he may be able to tell you something."
+544|"Dr. Okada's lab should be inside the Genom building."
+# --- Linna's DJ show (window of 30 columns, 10 lines) and Keith's call (40 columns, 7 lines)
+545|=<CLS>/Now for some mail from the/Triangle Kid in District A.//<K>
+546|=//"Linna, I hear you're really/an aerobics instructor.//<W>
+547|=//Just once, couldn't you do/your show in a leotard?"//
+548|=<W>/...Listen, you. I'm a nice,/innocent DJ, so don't get/any funny ideas!//
+549|=<W>/Let's skip that kind of mail./Next one, next one.../Tainaka, dear director,/if you please!
+550|=<W>/MOSINJKA;::F%$#KAME/#JFJI;SOPAL;$$$SD/A,MSPO::EIEIEYT
+551|=<W>/TYAKASAGJKK#&ASFDS/AHIGOFNKLD;;[[SG/SP:OJ8***ELF2E
+552|=<W>/KAOOD;ODSFVSLDD/OUATU#DOGEN$IINLIKF/JINBA#BABUAYUDF-WAKI
+553|=<W>/SIMOYOKO$$@@@@XZ/SIOA[V$$$$OHOHOHO/NORIVRSAASIQLVXWD/<W>/Eek, what's this?/Has somebody planted/a virus again?//
+554|=<W>/DERODERODEROPJER[$$S/$$GKYAHAKUSUSU*TOU/THAT'S A SECRET!]]///<W>/Steve, do something, quick!//<W>/Honestly! No more pranks,/everybody, OK?//
+555|=<W>/Well, that's all we have/time for this week./This was Linna./See you! Bye-bye!
+556|=<CLS>/"OK, Linna!/Great show!"//<W>
+557|=<CLS>/"Linna!/Phone call for you!/Can you take it over there?"//<W>
+558|=<CLS>/"Yes, hello? This is Linna."/
+559|="......"/<W>
+560|=/"Hello...?"/
+561|="...My..."/<W>
+562|=/"Yes?"/
+563|="You didn't read my mail."/<W>
+564|=/"What?"/
+565|="...It's true, you know./<W>
+566|=/John... And not just John./
+567|=All my friends... THEY killed them all./<W>
+568|=/I saw it."/<W>
+569|=/"John? Did you say John?"/
+570|="But I've got nothing to do with it!/<W>
+571|=/I don't know anything!/
+572|=...But... it's because of this./<W>
+573|=/This is what they're after.../
+574|=Help me..."/<W>
+575|=/"Where are you? What's your name?"/
+576|="I ran like crazy through the tunnel/<W>
+577|=/and then... a Boomer.../
+578|=/Help me, Linna, please!"/<W>
+579|=/"Hello? Hello???/
+580|=He hung up..."/<W>
+# --- Genom lobby, Okada's lab, inside the AD Police
+581|"May I help you?/...No entry unless you have business here."
+582|"How do you get in?/I can't tell that to people with no business here."
+583|"You're here to see Dr. Okada? Please go in."
+584|"I'm sorry, but I can't let you through."
+585|Falling into the basement of the Genom building.
+586|Linna: "Aaah! It's a trap!"
+587|"Who are you? Yes. I'm Okada."
+588|"K2... Yes, I'm the one who developed K2./Now Genom has a monopoly on it./K3... That was beyond me."
+589|"Goedel? That man's a coward. He was afraid of what his K3 would be used for, so he disappeared on me."
+590|"If I had Goedel's data on K3, I could create something far greater. Far greater than the new weapon Genom is building now with K2..."
+591|"Fool. You talk too much. I have no more use for incompetents./So you're one of the Knight Sabers? I've heard of you./K3 will be in my hands soon./And that will be the end of you all."
+592|"Schneider? Oh, he's alive, all right./You'll be seeing him soon enough./Once I have K3, we'll meet again, Knight Sabers."
+593|You picked up an ID card.
+594|Gregory is already gone./"I can't go that way."
+595|"Oh, that vagrant from the other day. Suicide, I'd say./There was a witness, after all./Huh? Who? It was some boy.<W>What was his name... Oh, right. John."
+596|"The clinic? You can get in through that dark door there."
+597|"There's this maintenance man, Sam. He's just not showing up for work./I can't go home until he does. What am I supposed to do?"
+598|"The clinic is the door to the right down this hallway... It was pitch dark?/That's because there weren't any patients."
+599|"Sam? He's on a long vacation."
+600|"Did you find out about Sam? ...I see, no luck."
+601|"It looks like a clinic, but nobody seems to be here."
+602|"You're Priss, aren't you? I hear Leon was attacked on patrol./They took him to the clinic next door."
+603|"Busy, busy. Huh? Did you want something?"
+604|"Sorry about before. I was so busy.../You wanted to ask me something, right?/If it's about Leon... Oh, you already know?"
+605|"You went to see Leon? Is he all right?"
+606|Leon: "Priss, you came back to see me! I could die happy. The Cadillacs' hideout? You're going to a place like that?/    You'd better not, it's dangerous. What, mind my own business?/    OK, OK... It's somewhere in the Slums, but I don't know exactly where."
+607|"Wow, Priss, I'm touched! You came to visit me./But how did you know I was here? Huh, you want to ask me something?/What is it? If I know the answer, it's yours."
+608|"A vagrant? Oh, the one who killed himself the other day. Vagrants do that all the time./Was it really suicide? I think so, yeah."
+609|"My injury? Thanks, Priss. You're worried about me! I'm so happy.
+610|+Oh, that's not it? You want to know how I got hurt? I was jumped on patrol, right out of the blue. The gangs have been fighting it out lately, so we stepped up our patrols.
+611|+That's what I was doing today, and sure enough, there was trouble. Somebody was fighting in the dark. I ran over to take a look, and WHAM, from behind. And while I was blacking out, I saw...
+612|+Schneider!/ It was him! The one in that fight was Schneider! He was fighting with one of the Cadillacs!
+613|+What was he doing in a place like that... Oh, sorry, Priss. I got carried away and told you all kinds of stuff I shouldn't have./ Huh? This? It's a card that was lying at the scene."
+614|(There is a card by Leon's pillow.)/"You were asking about the vagrant. There are people here in the building who know more than I do. Try asking them."
+615|Leon is tired and has fallen asleep./Priss takes the card by his pillow and slips it into her pocket.
+616|You have obtained an ID card.
+617|Leon is asleep.
+618|"Leon seems to be doing fine./He says he'll be out of here soon."
+# --- before the last battles
+619|"I have to go and see Yuko."
+620|"I haven't been to Schneider's room yet."
+621|Gregory: "Don't think it's over just because you beat me. I never got K3, but the new weapon is... further inside... urgh..."
+622|Priss
+624|Kim
+# --- Slums: street, tunnel, Priss's trailer
+625|"Beep beep beep beep... Out of service due to a damaged cable."
+626|"Beep... beep... beep... beep..."
+627|"Live tonight: the one and only PRISS!!!/Miss this one and you're beyond help!/If you want to see her, go on down the main street!"
+628|"Feel like you're in paradise at Bar Spring Tree!!/If you want a drink, come to us. We're the best!"
+629|Kim: "So it's you. You're the one who's been sniffing around me."
+630|Kim: "Back for another beating? Fine, I'll take you on."
+631|You have obtained an ID card.
+632|"OH! YEAH! Wah, wah, wah!"
+633|"This is a tunnel, all right, but there ain't no yakitori bar here."
+634|"I was one wild fella myself in the old days, y'know."
+635|"Hm?? Who's this in the photo?/Some new punk band?"
+636|"You're young! Get out there and give it all you've got."
+637|"I'm a punk, I am."
+638|"Yakitori? Oh, I love it."
+639|"Me and the old man have had this band together for sixty years now."
+640|"Keith? Is he a musician?/He's not? Then I don't know him."
+641|"Why, you look just like me when I was young."
+642|"This is Priss's trailer, but nobody seems to be home."
+643|"My trailer."
+644|"Hey! That bastard locked himself in from the inside!/Open up, you jerk!!"
+645|"I'm beat. Think I'll grab a shower and unwind."
+# --- Slums: live club
+646|"You're a tough one, sis."
+647|"Hey, wanna have a little fun with me?"
+648|"Heh heh heh, heh."
+649|"Bump! Shove!"
+650|Priss: "Quit shoving, damn it."
+651|"Want something to drink?/It'll get you high."
+652|"What'll it be?"
+653|"Nene? Never heard of her."
+654|"The owner's over there. Ask her."
+655|"You want me? Gimme money. Or else forget it."
+656|"This is a good bar."
+657|"It's on me. Order whatever you like."
+658|"I'm the owner. I don't want any trouble."
+659|"Priss, where were you? You missed the after-party!/They loved the show today."
+660|Priss: "Sorry I'm late."/Manager: "Get changed, quick. The band's waiting for you."
+661|Priss: "OK, I'm coming."/Manager: "Come on, it's starting! Hurry, hurry!"
+662|"Good work. Go back to your trailer and take a shower."
+663|"Priss, how are you feeling? The show is this evening."
+664|"Hi, Nene./...Did you get your heart broken? You look worn out."
+665|"Hi, Linna. Full of energy as always."
+666|"Why, Miss Sylia. How are you?/Still single, are you?"<W>"Oh, pardon me./Ha ha ha, let's have dinner together sometime."
+667|"Oh, Priss, how's it going?/What's up? The show isn't today."
+668|"I'm Priss's manager./I'm going to make her an even bigger star."
+669|Priss: "Wha... Who the hell are you? What are you doing in my room?"
+670|"Whoa, d-don't hit me!"
+671|"You're Priss, right? I'm a fan of yours."
+672|"I came to tell you something good."
+673|"I'm one of the Cadillacs. I'm just a nobody, though."
+674|"You were asking about our boss at the hideout, right?/The boss was there just before I came here."
+675|"So, Priss, please give me your autograph!!!"
+676|Priss: "I see. So Kim's there right now./    You'll get your autograph later."
+677|Priss: "Now get lost."
+678|"You'll really give me your autograph, right?"
+679|Priss: "Shut up! Get lost already!"
+680|Priss: "You little punk!/    Locking yourself in somebody else's trailer!"
+681|"But I wanted your autograph, Priss... Sniff."
+682|Priss: "O-OK, OK. Don't cry. I'll give you the damn autograph."
+683|"Yay! I'm getting an autograph! I'll treasure it."
+684|Priss: "Sheesh, that guy wears me out."
+# --- empty apartments, yakitori bar
+685|"Wah ha ha! So you made it here!/Not many people do!!"
+686|"And now, a quiz./What am I doing here?/1. Sleeping/2. Waiting for somebody/3. Dancing to reggae/4. I'm really a key figure, here to give you a hint
+687|"BZZZT! Wrong."
+688|"I was just bored. Thanks for keeping me company."
+689|"You must be tired. Shall I rub your shoulders, my lady?"
+690|"And now, a quiz./So who am I, anyway?/1. Just a weird woman/2. A spooky woman who haunts empty apartments/3. Someone like a female Boomer, but not quite/4. Maybe a Genom spy, but really just an ordinary citizen
+691|"DING DONG!"
+692|"They're all correct. Thanks for keeping me company."
+693|"Welcome!! Our yakitori is the best."
+694|"Hey, could you lend me some money? I'll pay you back tomorrow."/1. "OK."/2. "No."
+695|"Thanks. I'll pay you back tomorrow."
+696|"Tch, cheapskate."
+697|"Sorry, I don't have it right now. I'll pay you tomorrow."
+698|"Tomorrow, I'll pay you tomorrow. Please."
+699|"Tomorrow! I swear I'll pay you back tomorrow."
+700|"I had it, but I spent it./Sorry. Come back tomorrow."
+701|"What? Oh, the money. I forgot."
+702|"Money? What money?"
+703|"Hic. Gimme a drink, a drink."
+704|"Hey there, girlie, pour me a drink."
+705|"Welcome."
+706|"The vagrant? Oh, him. He came here to drink a lot./Him, hmm...<W>I don't know much. He was just a customer./Come to think of it, lately he'd been coming in with some young guy./I never got his name./The two of them were always discussing something."
+707|"Try asking those customers over there, too."
+708|"Oh, that vagrant? I knew him well./They say he used to do research on drugs, long ago..."
+709|"Have a drink before you go."
+710|"Uuh... hic."
+711|"The old man says hello? Tell him to come by again."
+712|"That boy? He came through here. Where he went? Who knows."
+# --- Slums: back streets, construction site, Cadillacs' hangout
+713|"Hey, jerk, watch where you're going!"
+714|"Hey, aren't you... Priss?/Wow, lucky me! Priss talked to me!"
+715|"Hey, it's dangerous here. Don't hang around."
+716|"Out of the way, out of the way, move, move!"
+717|"I'm real good at sleepin' rough, I am."
+718|"Whew, I'm bushed. Time for a smoke."
+719|"A boy? Oh yeah, he went thataway."
+720|"This is no place for a woman. Go on home."
+721|"You want me? Let's go over there and take our time."
+722|"What gang are you from?"
+723|"Nene? Never heard of her."
+724|"You want me?"
+725|"John said he'd got hold of/something huge from some old guy."
+726|"K2? You want some?"
+727|"John? He used to run errands for me. He got killed the other day. Oh, you know that? So what do you want to ask?
+728|+Did John tell me anything? Hmm, let's see... He didn't show his face much before he was killed.
+729|+Our boss, Wenly Kim, sure asked us a lot of questions about John, though. Maybe there was something between them."
+730|"John? He stuck his nose too far into the boss's business. K2, I mean, of course. He kept sniffing around about where K2 comes from. Maybe that's what got him killed.
+731|+K2 is the boss's thing. It's got nothing to do with us."
+732|"The boss? You mean Wenly Kim? Haven't seen him around lately."
+733|"Who are you? You looking for the boss to get some drugs?"
+734|"The Cadillacs have gone to the dogs!!/We're not a bunch of drug salesmen!"
+735|"The boss, Wenly Kim, never used to be like that./It's like he's a different person."
+736|"I want out of this business./I don't want to end up dead like John."
+737|"It's the boss's fault, for getting into K2."
+738|"They got another one of us. Who's doing it, damn it!"
+739|"Why us... K2... What the hell is the boss thinking?"
+740|"It's K2. My buddies got killed because of K2. I'm sure of it."
+741|"You came here the other day, didn't you?/The boss's name is Wenly Kim."
+742|"Where'd Kim go? How should I know?"
+743|"Kim? He was here just a minute ago./He left right away, but he must still be around."
+# --- last battles
+744|Linna
+745|Linna: "There's something further inside."
+746|Linna: "I can hear something from further inside."
+747|Linna: "There's a door further inside."
+748|YOU CAN'T FIGHT ANY MORE
+749|  Is that... Schneider!?
+751|Sylia
+752|Gregory
+753|Gregory: "Don't think it's over just because you beat me. I never got K3, but the new weapon is... further inside... urgh..."
+754|Nene
+755|Schneider
+756|Nene: "Aaaaaaah! SCHNEIDER!!"

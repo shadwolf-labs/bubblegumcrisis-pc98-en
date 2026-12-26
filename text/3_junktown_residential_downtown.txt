@@ -1,0 +1,415 @@
+# --- Junk Town
+757|"Mumble, mumble."
+758|"Nene Romanova?/Her door is on the 2nd floor of Block A."
+759|"So this is Junk Town."
+760|"Come over to my place and I'll show you a 32-bit machine from the old days."
+761|"A kid with long hair just ran off toward Block B."
+762|"Cheap! Cheap! Kaburaya Electric! Right around the corner!"
+763|"The genius of low prices: Shop Killy!/Everything comes with a guarantee. Call us first!"
+764|"Bamboo, the pirate software specialists!/Videos, PC, DAT, you name it, we got it!"
+765|"So I'm a bum. You got a problem with that?"
+766|"Nene...... who?"
+767|"Got any good drugs? You know, that new stuff that's going around?"
+768|"This is Nene's room."
+769|"A notice says: Work in progress. Keep out! Nene & Mackie"
+770|"Nobody seems to be home."
+771|"It's my room."
+772|Entering Nene's room.
+773|"......"
+774|"Nene's place? That's in Block A./You should be able to get to Block A through the door on the left..."
+775|"I heard they're having a big sale of used stuff around here."
+776|"It's gotten dangerous around here lately, too."
+777|"Shut up, damn it!
+778|+......"
+779|+Neneee? Never heard of her./ Aah, I'm starving."
+780|"There's a 'good little elf' walking right there!/Don't tell me you can't see him?"
+781|"Somebody was going on about 'Boomers' or something and ran up the stairs."
+782|"It seems to be locked."
+783|"This is Schneider's room... I've come here again."
+784|Nene stands at the door of Schneider's room and takes out her spare key.
+785|Entering Schneider's room.
+786|"I got my hands on a good PC."
+787|"Nene Romanova? Maybe it's that room I just went to./But nobody came to the door."
+788|"Big clearance sale on computer software! Wanna buy some?"
+789|"It's locked."
+790|"Hello? Somebody's in there, right?"
+791|"No, there isn't."
+792|Priss: "Hey, you jerk! Open the damn door!"
+793|"Shut up! G-go away!"
+794|Linna: "Keith, you're in there, aren't you? Please open the door."
+795|Keith: "That voice... It's Linna! H-hold on, I'll unlock it."
+796|"......"
+797|"Nene? I haven't seen her lately."
+798|"........"
+799|"Sorry. I was thinking."
+800|"Nene? No idea."
+801|"Are you looking for something?"
+802|"A boy? He came through here just now."
+803|"The new issue of the PC magazine Cyber KIDS is in."
+804|"This month's highlight is Gibson's first new book in 50 years."
+805|"L-Linna? You came!"
+806|Linna: "Keith, you're safe now. The Knight Sabers will protect you."
+807|Linna: "By the way.../    You have the data on K3, don't you?"
+808|"K3? I don't know... You mean this drug here?"
+809|"John asked me to keep it for him..."
+810|"It's OK. You can have it, Linna."
+811|You have obtained a sample of K3 and the data on its ingredients.
+812|"Get them for what they did to John."
+813|"I'm sorry. I finished the analysis, but.../Mackie walked out with the data still on him.../I wonder if he went off to play..."
+814|"Welcome. We specialize in computers from the NIES."
+815|"......"
+816|"Nene? I don't know her."
+817|"Argh, this is driving me nuts! I can't find this bug."
+818|"Schneider... Are you alive?/Of course you can't answer me."
+819|The screen shows a photo of Nene and Schneider together.
+820|HIT SPACE KEY
+821|"Schneider, whatever has become of you, I...
+822|I'm going to save you."
+# --- Residential: apartments
+823|"Would you like a Bible?"
+824|"Beep beep beep... This terminal is being serviced./Please visit the Home Information Center on the 3rd floor."
+825|"For shopping information, please visit the Home Information Center on the 3rd floor."
+826|"Beep... beep... beep... beep... beep..."
+827|"I just got a craving for some oden."
+828|"Oh right, I need shampoo, too."
+829|"I could use a new toothbrush."
+830|"Hmm, I'm out of toothpaste, too."
+831|"Wandering around the convenience store is part of my daily routine."
+832|"Uuh... uh, uh."
+833|"Yikes......"
+834|"La la la... hmm hmm hmm..."
+835|"ZZZZZZZZZ"
+836|"Quiet! I'm trying to sleep."
+837|"Are you going to give me something?/If you do, I'll tell you something useful."
+838|"What? Come on, you could at least give me something."
+839|"I got a craving for some oden, so I went to the convenience store."
+840|"Oh right, I need shampoo, too."
+841|"I forgot to buy a new toothbrush, too."
+842|"Hmm, what should I do..."
+843|"Oh no, I forgot which room is mine!"
+844|"Nobody seems to be home."
+845|"It's Yuko's room, but there's nothing more to do here."
+846|"This seems to be Yuko's room."
+847|"Put the money on the counter."
+848|"Hmph. You've got no money?"
+849|"Hey, your pink hair is cute."
+850|Nene: "Oh, stop teasing me!"
+851|"Hey, you're so grown-up and elegant."
+852|Sylia: "......"
+853|"Hey, I like a girl with energy."
+854|Linna: "Oh, really?"
+855|"You sure have a rough way of talking."
+856|Priss: "Shut up."
+857|"Hmph!!"
+858|"What is this? You can't just walk into people's homes!"
+859|"Mommy, who's that?"
+860|"Welcome."
+861|"Sam Baker? Never heard of him."
+862|"You've been hanging around here for a while. Do you like me or something?"
+863|"That's it, I'm going home."
+864|"Who are you?"
+865|"Sam Baker?/I don't know him. Why don't you ask at the information center?/It's two floors up from here."
+866|"Mom, that person scares me!"
+867|"This must be the photo Yuko was talking about."
+868|"I've got the photo."
+869|"This must be the photo Yuko was talking about."
+870|"Please, won't you buy something from me?"
+871|"It's locked."
+872|"Hey, what are you doing in my room?"
+873|"Get out. I don't even know you."
+874|Sam: "W-who are you? Nene Romanova?/    Are you the radio operator from the AD Police?/    It's about Schneider, isn't it? I'm the one who lied to him that day. But please, listen to me.
+875|+That man Gregory forced me to. He told me to do it, so... I never thought anything like that would happen to Schneider!"
+876|Sam: "Gregory told me to wait in my room, so I've been here ever since... I haven't seen him since then."
+877|Sam: "And you can have this ID card, Nene. Gregory gave it to me, but I don't need it."
+878|You have obtained an ID card.
+879|Sam: "That's all you wanted, right? Please go."
+880|"What's this? Looks like a newspaper article."
+881|"I found a newspaper article."
+882|"So this is John's room."
+883|"What's this? It looks like a newspaper article."
+884|"What is it?/Nene...? No, I'm afraid I don't know her."
+885|"Please ask my husband."
+886|"What is it this time? John... No, I don't know him."
+887|"What do you want? I'll call the police!"
+888|"That's enough! Leave us alone!"
+889|"This is the convenience store."
+890|"Welcome."
+891|"If you're not here to shop, please leave."
+892|"You're welcome to read the magazines, but do buy something."
+893|"You're always asking questions. Are you a detective?"
+894|"Hello again. Always hard at work, I see."
+# --- Residential: information center
+895|"Beep. There are 23 persons named Nene registered in the area of this center."
+896|"Beep. What is the address?"
+897|"Beep. The AD Police is located in Central."
+898|"Beep. Please present your ID card."
+899|"This is the shopping information section./Super Mr. Conveni, open 24 hours a day for you, is on the 1st floor."
+900|"This is the video guide section."/"BUBBLEGUM CRISIS: new episodes coming soon, one after another!"
+901|"This is the stock market section."/"GENOM is up 10 yen. The Dow Jones average is 2048.30 yen."
+902|"This is the living information section."/"The Mega-Tokyo Employment Office is currently closed..."
+903|"This is the housing section./10 minutes on foot from the Genom building. 23rd floor, sunny. Apply now!"
+904|"Beep. There are 223 persons named John registered in the area of this center."
+905|"Beep. What is John's address?"
+906|"Beep. No occupation called 'Cadillacs' was found."
+907|"This is the shopping information section."/"Super Mr. Conveni, open 24 hours a day for you, is on the 1st floor."
+908|"This is the housing section."/"10 minutes on foot from the Genom building. 23rd floor, sunny. Apply now!"
+909|"Beep. Sam Baker's home is on the floor below./Your voiceprint has been sent to the security system on the 2nd floor."
+910|"Beep. The following AD Police personnel live in the area of this center:/O. Sakaya          Sam Baker/Lind Nonnon/Three persons in all."
+911|"IIIIINPUT... INPUT..."
+912|"OK, THANK YOU..."
+913|"MORE... INPUT..."
+914|"THAT'S ALL"
+915|"HA HA HA, GREAT..."
+916|"FROM KEITH TO LINNA/THE BOOMER IS HERE./HELP ME!!"
+917|"Out of order."
+918|"Message, message... Go for it, Knight Sabers. Over."
+# --- Residential: street
+919|"DO YOU HAVE A MOMENT, PLEASE?"/1. Yes/2. No
+920|"Thank you very much."
+921|"WHAT DO YOU WANT MOST, RIGHT NOW?"
+922|"ARE YOU HAPPY?"
+923|"I WILL PRAY FOR YOU..."
+924|"What do you think matters most in this day and age?"
+925|"LET US TALK A LITTLE MORE."
+926|"How are you?"
+927|"Not yet... The game has only just begun."
+928|"Hang in there!! You're almost done."
+929|"Thank you very much. I hope we meet again somewhere."
+930|"ZZZZZZZZZZZZ"
+931|"Crack, crack."
+932|"What? You want something?"
+933|"This is the Home Information Center."
+934|"A boy? Oh, he gave me such a fright, bursting in like that... Where he went? I couldn't say."
+935|"You think too many terminals are out of order?/The gangs have been wrecking the cables lately."
+# --- Downtown
+936|"You always look so busy. Good luck!"
+937|"Hmm, I'm getting a bit tired of just running around having fun."
+938|"Me, I just looove watching aerobics."
+939|"The arcade? I don't know."
+940|"School... Now where was that school again?"
+941|"I follow every trend."
+942|"I want to be a lady just like you."
+943|"Are you looking for somebody? Like, I have no idea."
+944|"It's aerobics class today. My friend goes there, too."
+945|"I follow every trend, too."
+946|"The most stylish spot in town!/KASSAV', the cafe and bar for grown-ups."
+947|"Hamburger Shop CRAZY!/Now with a Crazy Speed Lottery ticket!"
+948|"Garden of beauties, paradise of young ladies: St. Artmic Girls' Academy."
+949|"A repair? Ask inside."
+950|"The arcade? It's off to the left."
+951|"A building? Hmm... Oh yeah, there's one off to the right."
+952|"Aah, how many days have I been doing this now?"
+953|"This building's rented out to all sorts of people."
+954|"The 5th floor is for some hackers only. You can't go in."
+955|"Come to think of it, there was a girl like that going in and out of the 5th floor."
+956|"The hackers had an accident on the 5th floor, so it's off limits now."
+957|"They're cleaning upstairs. You can't go up."
+958|"How am I supposed to clean with you standing there?"
+959|"I heard there was a suicide upstairs. How awful!"
+960|"What? There wasn't?"
+961|"Cleaning, nothing but cleaning. I want to go home."
+962|"......"
+963|"Heh heh heh... Who do you think I am?"
+964|"What kind of music do vagrants like?"
+965|"I live upstairs now, so you can't go up."
+966|"NENE!!! Oh no! We have to get her to a hospital!"
+967|"Ooh, what a babe."
+968|"Hey, want to go for a drive with me?"
+969|"Hey, what's the big idea?"
+970|"And what about me?"
+971|"If you're free, want to go out and have some fun?"
+972|"Hey, won't you go out with me? Please?"
+973|"That does it! I want out of here!"
+974|"Aah, shut up."
+# --- Downtown: game arcade
+975|"Aaah! I died! Now look what you've done!!!/It's all your fault, lady!"
+976|Priss: "'Lady'? Say that again, I dare you."
+977|Nene: "'Lady'?! I'm crushed..."
+978|Linna: "Ouch."
+979|Sylia: "I'm sorry."
+980|"Mackie hasn't been in yet. Maybe he's at school. Try asking a guy named Mick there."
+981|"......... Quiet!"
+982|"You again? What is it now? Did you find that Nene person?"
+983|"Mackie? He's right over there."
+984|"Huh?! ...Argh, they got me! Don't talk to me!"
+985|"I said, be quiet!"
+986|=<CLS>Mackie: "Uh...
+987|= Priss!
+988|= Nene!
+989|= Linna!
+990|= Sylia!
+991|=/    What, N-Nene? Gee, I don't know anything."<W>
+992|Priss: "Mackie, the guard saw you with Nene yesterday."
+993|"Mackie, the guard saw you with Nene yesterday."
+994|Mackie: "I'm sorry. You're right, I was with Nene yesterday./    She asked me not to tell anybody. Nene is on the 5th floor of a building on this street."
+995|"Uh-oh, you found me. I'll go home as soon as this game is over."
+996|"Just a little more! I've almost got 100,000 points!"
+997|"OK, OK. Let's go home."
+998|Returning to the meeting.
+# --- Downtown: burger shop, aerobics, repair shop, Sylia's Building
+999|"Have a speed lottery ticket."
+1000|"You win!"
+1001|"No luck."
+1002|"Oh, I'm sorry. We're out of prizes."
+1003|"I won! Really?!/What do I do? Hey, hey, I won!"
+1004|"The high school? Buy some fries and I'll tell you."
+1005|"The Genom Burger, it's power food! Please give it a try."
+1006|"How about our Aero-Beautiful Burger Set with a healthy salad?"
+1007|"How about a cola?"
+1008|"How about some chicken nuggets?"
+1009|"How about some fries?"
+1010|"One burger set? Thank you very much."
+1011|"The technical high school? The girls' high school is on the next street.../I think it's one street after that."
+1012|"Linna, everybody's waiting for you./Please show them how it's done."
+1013|"Hello, Linna. There's no aerobics class today."
+1014|"Would you like to join? If you just want to watch, please go in."
+1015|"Would you like to join?"
+1016|"Good luck, Knight Sabers!"
+1017|"We're closed today, so you can't go in."
+1018|Linna: "I think I'll dance, too!"
+1019|Priss: "Huh? Isn't this the class Linna teaches?"
+1020|Priss: "The only place I dance is a disco."
+1021|Nene: "Wow, they're really into it!/    Linna doesn't seem to be here."
+1022|Sylia: "Maybe I should do some aerobics once in a while..."
+1023|"One, two!"
+1024|"All together now!"
+1025|"Welcome. I can fix anything."
+1026|"If you get a new computer, let me have one, will you?"
+1027|"Your favorite bike's broken and you want me to fix it?"
+1028|"Hmm, a bike as souped-up as this is too much for me."
+1029|"I don't fix weapons."
+1030|"This is Mackie's kind of job, isn't it?"
+1031|"You keep bringing me dangerous stuff./You can come as often as you like, the answer's no."
+1032|"Hello. You always look so busy."
+1033|"Nene's missing? She was with Mackie yesterday./Maybe he's at the game arcade."
+1034|"Good work today."
+1035|"Good work today. How about some coffee?"
+1036|"Good work today. How about some oolong tea?"
+1037|"Good work today. How about some tea?"
+1038|=<CLS>"Good luck,
+1039|= Priss."
+1040|= Nene."
+1041|= Linna."
+1042|= Sylia."
+1043|Returning to the meeting.
+# --- Downtown: schools
+1044|"I'm a delinquent. There've always been delinquents, in every age."
+1045|"Ask Mick."
+1046|"They call me a delinquent, but I'm a serious guy."
+1047|"Hello."
+1048|"I'm Mick."
+1049|"Mackie? He just left./Maybe he went to the arcade?/He was saying he'd almost got 100,000 points..."
+1050|"Did you find Mackie?"
+1051|"I may be repeating myself, but I'm Mick."
+1052|"This is the technical high school. Can I help you?"
+1053|"This is the technical high school!!"
+1054|"Yuko? Oh, I know her very well./I'm one of her customers, after all."
+1055|"Me? I'm Mick, remember?"
+1056|"I told you, this is the technical high school!"
+1057|"If you guessed my name, I could tell you something fun..."
+1058|"Tell Mackie to come and hang out with me."
+1059|"Oh, him? He came through here."
+1060|"This is the technical high school, you see."
+1061|"Go, go, Knight Sabers!"
+1062|"I'm the janitor here./Mackie? No, I don't know him./There are some students in the schoolyard. Ask them."
+1063|"I ride a bike, too. It's the best!!"
+1064|"The girls' high school? I drop by there now and then./I'm just the janitor, but, well... you know how it is."
+1065|"This bike runs on a fuel called 'gasohol'."
+1066|"Keith? I don't know anybody like that."
+1067|"I am a young lady of the girls' school. Oh ho ho ho!"
+1068|"I go to the girls' high school over there. The high school? It's on the next street."
+1069|"Me? I go to the high school over there./The chapel? You know those people? How filthy."
+# --- Downtown: the chapel
+1070|Yuko: "You're from the Knight Sabers. So you're taking the job? You want to know about John? He was just a nobody in the Cadillacs. Sort of a messenger. An errand boy. But being a Cadillac was all he wanted.
+1071|+A few days before he was killed, he came and told me he was on to something. That he was about to make a big score. He wouldn't say what... Right after that, they killed him. That's when the other Cadillacs started dying, too.
+1072|+I'm sure that thing John talked about got them all killed. This is no gang war. I've got a feeling there's something bigger behind it. I want you to find out why John was killed, and who did it."
+1073|"I'm counting on you. Make them pay for John."
+1074|"You a friend of Yuko's?"
+1075|"What are you doing? Weren't you going to John's room?"
+1076|"Want to have some fun?"
+1077|"Who are you?"
+1078|"You've got to find whoever killed John."
+1079|"Sorry, I don't... with women..."
+1080|"We don't play around with women."
+1081|"What do you want to do?"
+1082|"Quit hanging around here and go find the killer."
+1083|"Hey, did you find the killer?"
+1084|"A friend of John's? Hmm, who could it be... There's a photo in my room."
+1085|"If you go and get it, I might be able to help you."
+1086|"Yeah, that's the one. From the left: Mick, Keith, Alex..."
+1087|"Keith is the only one who's still alive."
+1088|"I'm counting on you. Make them pay for John."
+1089|Sylia: "Yuko, we know who killed John. We're on our way to make him pay."
+1090|Yuko: "I'm counting on you. Take him down."
+1091|Sylia: "Leave it to us. We're off."
+1092|Yuko: "I'm counting on you. Take down the one who killed John."
+1093|Yuko: "You know who killed John, don't you?"
+1094|"I'm counting on you."
+1095|"This is the girls' high school."
+1096|"You mustn't go into the chapel."
+1097|"Giggle, giggle."
+1098|"La la la."
+1099|"Chatter, chatter."
+1100|"The chapel is over there, but..."
+1101|"It's dangerous. You'd better not go."
+1102|"You're lucky you came out of there in one piece."
+1103|"This is the girls' high school!"
+1104|"Are you friends with those kids in the chapel?"
+1105|"This boy? The one in the middle? He was hanging around here."
+1106|"It's the chapel. It's locked."
+# --- case review: map of the case (the boxes are narrow)
+1107|AD Police
+1108|Nene's Apt
+1109|Arcade
+1110|Tech HS
+1111|Sylia Bldg Guard
+1112|Nene's Hideout
+1113|MHP Ward
+1114|School Chapel
+1115|John's Room
+1116|Central Tunnel
+1117|AD Police Clinic
+1118|Yakitori
+1119|Cadillacs' Hangout
+1120|Nene's Apt
+1121|DM Bio Lab
+1122|Sam's Room
+1123|Info Ctr.
+1124|Cadillacs' Hangout
+1125|Live Club
+1126|Slums Street Fight
+1127|Dr. Okada's Lab
+1128|MTB
+1129|Yuko's Room
+1130|Keith's Den
+1131|Genom Basement
+1132|Inside Genom
+1133|Genom Tower
+# --- case review: clues
+1134|Do you want to look at the clues?/  1: Yes/  2: No
+1135|Which clue do you want to look at?/1: Data cartridge/2: Article about K2/3: Article about the vagrant's death/4: ID cards/5: Photo of John's friends/6: K3 sample and list of ingredients
+1136|Which clue do you want to look at?/1: Data cartridge/2: Article about K2/3: Article about the vagrant's death/4: ID cards/5: Photo of John's friends
+1137|Which clue do you want to look at?/1: Data cartridge/2: Article about K2/3: Article about the vagrant's death/4: ID cards
+1138|Which clue do you want to look at?/1: Data cartridge/2: Article about K2/3: Article about the vagrant's death
+1139|Which clue do you want to look at?/1: Data cartridge/2: Article about K2
+1140|  There are no clues yet.
+1141|Which clue do you want to look at?/1: Data cartridge
+1142|Data cartridge:/  It hasn't been analyzed yet.
+1143|Data cartridge:/  Nene stole this data on the Schneider case from the AD Police network. It casts suspicion on two men: Gregory, who gave the order to go without waiting for Schneider, and Sam Baker, the maintenance man who was alone in the dock.
+1144|  Just before the protection program got her, Nene also picked up a file called 'Persons Involved in K3' from another line that was spying on the AD Police. The file was damaged and couldn't be read.
+1145|  The government and the police have announced a joint crackdown on K2. K2 is a drug that has spread among young people over the past year or two. It is smoked or eaten. Lately it is said to have reached vagrants, office workers, housewives and even schoolchildren./  Dr. Bobstadter of the DM Bio Lab, a leading expert on drugs, says: "Regular use of K2 heightens the sense of time and space, but leads to a loss of self. It also makes users violent, and can drive them to crime. It is a very dangerous drug."/  As it is still a mystery where K2 is made, the crackdown is expected to be very difficult./  2033:03:25:13:00  FROM TM03270 (Central)
+1146|  HIT SPACE KEY
+1147|=The growing number and age of/vagrants of unknown nationality/is a problem in every district./Many of the new faces are people/who dropped out of office life/for reasons of principle.
+1148|  In the past few months, more and more of them have collapsed from illness and hunger. Last night, an old man slipped into an open manhole at a construction site on a back street in the Slums and died./  The man was unemployed. He is said to have lived on alcohol and drugs, hardly ever eating a proper meal. The AD Police, who are investigating...
+1149|=/  HIT SPACE KEY
+1150|ID cards:
+1151|  You have four. One is a Genom VIP card, altered so that it will get you in./"Guest"  "Sales"  "Research"  "VIP"
+1152|  You have four. The one Dr. Okada had seems to be a Genom VIP card, but it hasn't been altered yet, so you can't use it./"Guest"  "Sales"  "Research"  "VIP"
+1153|  You have three. The one Kim had seems to be for suppliers of Genom's weapons research division./"Guest"  "Sales"  "Research"
+1154|  ID cards for the Genom building. You have two. The one Sam had seems to be for suppliers of the sales division./"Guest"  "Sales"
+1155|  You have one. It has 'Guest' in small print on the front, and a large letter G.
+1156|  A photo taken at an indoor ski slope. It shows Yuko and three others.//On the back: Keith, Mick, John, Yuko, 2033.5.5
+1157|  K3 is a drug developed by Dr. Goedel that dulls the body's rejection of foreign matter./  It is a far more powerful stimulant than K2. Genom tried to use it to develop a new weapon.
+1158|  Dr. Goedel refused, and went into hiding as a vagrant. But Wenly Kim, the boss of the Cadillacs (really a Boomer), found and murdered him.
+1159|  By then, however, the sample of K3 and the list of its ingredients were in the hands of John and his friends./  And so a killer Boomer was let loose to get K3 back from them.
+1160|  Even without K3, however, Dr. Okada's research on the new weapon seems to be very far along.

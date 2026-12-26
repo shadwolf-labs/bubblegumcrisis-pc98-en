@@ -34,7 +34,7 @@ English running in the game's own window in a simulator (tools/sim.py). Since mi
   reverse it, and move on.
 
 ## Tools (`python -X utf8 tools/X.py`)
-extract.py (all dialogue -> work/script.tsv, work/unique.tsv) · build.py [file.tsv] (English disks -> work/test/; checks the line
-width) · sim.py (runs the game without an emulator; needs `pip install unicorn numpy pillow`) · english.asm / english.bin (our text
+extract.py (all dialogue -> work/script.tsv, work/unique.tsv) · build.py (English disks from text/*.txt -> work/test/) ·
+english.py (reads, wraps and checks the English) · scenes.py (numbered paragraphs, work/scenes.txt) · sim.py (runs the game without an emulator; needs `pip install unicorn numpy pillow`) · english.asm / english.bin (our text
 engine; nasm) · script.py (script decompiler) · text.py (text code) · disk.py (disks and file index) · game.py (paths) ·
 emu.py (invisible emulator runs, screenshots) · contact.py (contact sheets) · diskdiff.py (changed sectors)

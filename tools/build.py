@@ -1,9 +1,11 @@
-"""English disks: text/*.txt (read and wrapped by english.py) -> work/test/bgc_en_1.d88 and _2.d88.
+"""English disks: text/*.txt (read and wrapped by english.py) -> work/test/bgc_en_1.d88 and _2.d88 (and bgc_en_1_saves.d88 for tests).
 Every text slot keeps its size and gets "E6 number" (3-byte slots: "E7 number") instead of the Japanese; the English goes to a bank on the free tracks
 115-151 of disk 1, loaded into memory at 20000h at start-up. english.asm needs nasm; without it the ready-made
 tools/english.bin is used, so rebuild that file after every change of english.asm."""
 import glob, os, re, shutil, struct, subprocess, sys
-import disk, english, game, scenes, text
+import disk, english, game, pictures, scenes, text
+SAVES = (50, 25), (50, 26), (51, 1), (51, 2), (51, 3)     # track, sector of the five save slots on disk 1
+CREDIT = 'Translation by shadwolf-labs', 14, 19   # text, column (of 16 dots), line: on the first screen, below the maker's logo
 CHUNK = 9 * 6656       # nine tracks go into each 64 KB of memory: a disk read must not cross a 64 KB line (english.asm)
 def main(*files):
     en, bad = english.slots(files); assert not bad, bad[:9]
@@ -27,6 +29,10 @@ def main(*files):
             k = ids.setdefault((e, slot), len(ids)); used += 1
             d[p:p + slot - 1] = bytes([0xe7, k]) if slot == 3 else (b'\xe6' + struct.pack('<H', k)).ljust(slot - 1, b'\0')
         if w: D[n].write(s, i, bytes(d))
+    # credit: a small routine in the unused bytes after the last command of the intro script; the wait call of the logo screen goes through it
+    d = bytearray(D[1].read(1, 1)); k = ids.setdefault((CREDIT[0], 4), len(ids)); assert d[0x7e:0x81] == b'\x02\x9a\x15' and d[0x1634] == 0xd5
+    r = bytes([7, 0xe3, 0x70, 0x40, 0xe3, CREDIT[1], 0x40, 7, 0xe3, 0x71, 0x40, 0xe3, CREDIT[2], 0x40, 0xc0, 0xe6]) + struct.pack('<H', k) + b'\0\x01\x9a\x15'
+    d[0x7f:0x81] = struct.pack('<H', 0x1640); d[0x1640:0x1640 + len(r)] = r; D[1].write(1, 1, bytes(d))
     head = bytearray(); body = bytearray(); base = -(-len(ids) * 4 // 16); at = {}
     for x, slot in ids:
         if x not in at:
@@ -35,6 +41,7 @@ def main(*files):
             at[x] = o // CHUNK * 0x1000 + o % CHUNK // 16; body += e
         head += struct.pack('<HH', at[x], slot)
     bank = bytes(head).ljust(base * 16, b'\0') + bytes(body); bank += b'\0' * (-len(bank) % 256); sec = len(bank) // 256
+    pictures.apply(D)
     free = D[1].free_tracks(); need = -(-sec // 26); assert free[:need] == list(range(115, 115 + need)), 'bank does not fit'
     for k in range(sec): D[1].put(115 + k // 26, k % 26 + 1, bank[k * 256:k * 256 + 256])
     os.makedirs(os.path.join(game.WORK, 'test'), exist_ok=True); o = os.path.join(game.WORK, 'english.bin')
@@ -52,6 +59,9 @@ def main(*files):
     patch(0x1eac, '8a1547', 0x3506, 0xe8)         # second byte of a kanji
     patch(0x1d45, '2cd302c0', 0x3509, 0xe9)       # codes D3 and up
     D[1].put_program(bytes(P))
-    for n in (1, 2): open(os.path.join(game.WORK, 'test', f'bgc_en_{n}.d88'), 'wb').write(D[n].raw)
+    def out(name, n): open(os.path.join(game.WORK, 'test', name), 'wb').write(D[n].raw)
+    out('bgc_en_1_saves.d88', 1); out('bgc_en_2.d88', 2)     # for testing: with the five saves found on the original disk 1
+    for t, r in SAVES: D[1].put(t, r, bytes(256))              # the real disk 1: five empty slots (byte 16 = 0 means empty)
+    out('bgc_en_1.d88', 1)
     print(used, 'slots,', len(ids), 'bank entries, bank', len(bank), 'bytes on', need, 'tracks')
 if __name__ == '__main__': main(*sys.argv[1:])

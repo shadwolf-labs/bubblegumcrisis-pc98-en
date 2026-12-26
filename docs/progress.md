@@ -27,3 +27,11 @@
 - All five towns open and return to the office cleanly. Place names are printed over the old one, so they are padded to 11 letters.
 - Known flaw: the last letter of "Residential" touches the frame of the top bar; fix with milestone 4 (move its cursor from column 33 to 32).
 - Next: milestone 4 (pictures: intro line, "Day", the two article headlines, credit line), then the play-through.
+
+## 2026-12-25 Milestone 4: pictures
+- Finished: all picture formats decoded, packer written, every Japanese picture found is now English; credit line; "Residential" no longer touches
+  the frame; empty save slots; tools/verify.py (101 scripts same outside the texts, no unexpected sector changed).
+- Seen in the emulator: credit, red intro line, top bar, maps of days 1-4, both headlines, start without saves, saving into an empty slot.
+- Only checked as pictures drawn from the built disk: maps of days 5-7, HOT / DEAL labels.
+- Didn't work: the credit as part of the logo picture (file too full).
+- Next: milestone 5, play the whole game through in English.

@@ -9,8 +9,9 @@ Marked **[proved]** = checked on the data or in the simulator, **[likely]** = st
   own numbered file index. Layout and arithmetic: tools/disk.py.
 - Program: tracks 110-113, loaded to segment 0300h, identical on both disks. Tracks 115-151 are blank on both (about 246 KB each).
 - Saves: slot 1 went to disk 1, track 50, sector 25 [proved]. Slot 5 = track 51, sector 3 [proved]. Loading works, also after a restart.
-  **The supplied disk 1 already holds someone's five saves** (days 1, 2, 3, 4, 4) [proved]: handy for testing later scenes. The English disks
-  inherit them, so every slot shows as used (red); saving simply overwrites one.
+  **The supplied disk 1 already holds someone's five saves** (days 1, 2, 3, 4, 4) [proved]: handy for testing later scenes. build.py empties
+  the slots on bgc_en_1.d88 and keeps the saves on bgc_en_1_saves.d88 for tests. A slot is empty when byte 16 of its sector is 0.
+  With all five empty the game skips the start menu and begins a new game at once [proved].
 - Files 108-167 exist on both disk 1 side 1 and disk 2 side 0. Which copy the game reads is [open]: build.py translates every copy
   whose text is known, so check that nothing stays Japanese.
 
@@ -43,13 +44,18 @@ Marked **[proved]** = checked on the data or in the simulator, **[likely]** = st
 - An empty English text prints nothing: whole paragraphs can go into the first slot, with the others left empty.
 - Menus that show digits ("１：プリス") are single texts, too; "＊：ネネ" means Nene can't be chosen yet.
 
-## Japanese in pictures (seen so far; the list is NOT complete)
-- Intro: the red line 「13地区Bブロック ヴーマ出現」 ("District 13, Block B: Boomer sighted").
-- Top bar: 日目 ("Day n") next to the day number.
-- Faces, the title, "MEGATOKYO 2033", names under the portraits: already in Latin letters. The first screens of the five towns have no
-  readable Japanese signs. Building interiors, the ending and disk 2's picture files (230-253) are unchecked.
-- Case review: headlines of the two newspaper articles, "Day" on the place map.
-- Picture format: compressed, own commands (D2 unpacks; C8/CF/D0 draw) [open: write the decoder and packer].
+## Pictures (decoder: tools/pics.py, packer and English versions: tools/pictures.py) [proved: every item unpacks the same]
+- A picture file starts with a table of words (address of each item); w(13h) = table in use. Three kinds of item, all in pics.py:
+  still (C5: number, x, y), animation (D0: number, delay), people/objects (C8). Stills: width, height, then areas filled with one of
+  240 dot patterns, then single details (blue, red, green byte). Our packer is a little tighter than the original one.
+- Streets and rooms: map files 31-38 (disk 1 side 0; 400 x 14 tiles, unpacked by D2) and tile sets (256-byte translation, then 48 bytes a tile).
+- **All stills, animations, people and 82 street/room backgrounds were looked through.** Japanese, now English: 日目 in the top bar (file 44; word now
+  left of the number, so the number's column went from 18 to 20) and on seven case maps (disk 2 side 1, 108-114); headlines of the two articles (115, 116);
+  red intro line (disk 1 side 1, file 11, 13 small stills); 特価 price labels in Junk Town (tile sets 129, 130), now HOT / DEAL.
+- Left alone: shop signs, lanterns and papers that are only squiggles. A few unread files are probably sound or music data [open].
+- Lettering: art/*.png, drawn by tools/lettering.py (own drawings, no game data).
+- Most picture files have under 300 bytes free: a new line of lettering rarely fits.
+- Credit: a small routine in the unused bytes after the last command of the intro script (1640h) prints it below the maker's logo (build.py).
 
 ## Simulator and emulator
 - sim.py runs the real program code: `sim.py x en1 en2 run:2900 key:N1 key:N3 key:Space run:200 shot:a`. Keys are the number pad (4/6 walk,

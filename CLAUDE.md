@@ -37,4 +37,5 @@ English running in the game's own window in a simulator (tools/sim.py). Since mi
 extract.py (all dialogue -> work/script.tsv, work/unique.tsv) · build.py (English disks from text/*.txt -> work/test/) ·
 english.py (reads, wraps and checks the English) · scenes.py (numbered paragraphs, work/scenes.txt) · sim.py (runs the game without an emulator; needs `pip install unicorn numpy pillow`) · english.asm / english.bin (our text
 engine; nasm) · script.py (script decompiler) · text.py (text code) · disk.py (disks and file index) · game.py (paths) ·
-emu.py (invisible emulator runs, screenshots) · contact.py (contact sheets) · diskdiff.py (changed sectors)
+emu.py (invisible emulator runs, screenshots) · pics.py (picture decoder, overviews) · pictures.py (English pictures, packer) · lettering.py (draws art/*.png) ·
+verify.py (checks the built disks, run after every build) · contact.py (contact sheets) · diskdiff.py (changed sectors)

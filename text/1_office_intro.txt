@@ -3,7 +3,7 @@
 2|"Um, excuse me... Oh. Never mind..."
 3|"Hey, got a second? ...Hey! ...HEY, you!"
 4|            Returning to the office.
-5|1. Start a new game//2. Load a saved game
+5|1. Start a new game//2. Load a saved game////Translation by shadwolf-labs
 6|SAVE SLOTS  (blue = empty, red = used)
 13|   This loads a saved game./   Choose a slot on the number pad./   Press 0 to start from the beginning.
 14|=Office     

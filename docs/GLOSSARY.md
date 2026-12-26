@@ -11,7 +11,7 @@ The names in the first table, the town names and Priss's blunt way of speaking: 
 | 中央街 / ジャンク街 / スラム街 / 住宅街 / ダウンタウン | Central / Junk Town / Slums / Residential / Downtown |
 | 事務所 / シリアビル | Office / Sylia's Building |
 
-## Chosen while translating (the user has not seen these yet; change them in text/*.txt with a search and replace)
+## Chosen while translating (names accepted by the user on 2026-12-25)
 | English | Who or what |
 |---|---|
 | Cadillacs | gang in the Slums; hideout / hangout |

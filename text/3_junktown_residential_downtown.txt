@@ -241,7 +241,7 @@
 991|=/    What, N-Nene? Gee, I don't know anything."<W>
 992|Priss: "Mackie, the guard saw you with Nene yesterday."
 993|"Mackie, the guard saw you with Nene yesterday."
-994|Mackie: "I'm sorry. You're right, I was with Nene yesterday./    She asked me not to tell anybody. Nene is on the 5th floor of a building on this street."
+994|Mackie: "I'm sorry. You're right, I was with Nene yesterday./    She asked me not to tell anybody. Nene is on the 5th/    floor of a building on this street."
 995|"Uh-oh, you found me. I'll go home as soon as this game is over."
 996|"Just a little more! I've almost got 100,000 points!"
 997|"OK, OK. Let's go home."

@@ -19,3 +19,5 @@
 - 2026-12-25: the day 2 dead end of the original game was left as it is, because only translation changes are allowed; the user decides whether to fix it.
 - 2026-12-25, **decided by the user**: the day 2 dead end (drunk at the yakitori bar) is fixed in the English version, the only change to the game itself.
   Reverse: remove the "drunk" lines in build.py and the (2, 0, 155) entry in verify.py. Mention it in the README.
+- 2026-12-25, **decided by the user**: release, in the same form as the other games on GitHub. Version 1.0 and the repository name from PLAN.md were used.
+  Reverse: the name can be changed in the repository settings, GitHub forwards the old address.

@@ -7,8 +7,8 @@
 | 3 | Translate all texts (text/*.txt, 1,143 paragraphs), whole sentences, not line by line | first draft done 2026-12-25 |
 | 4 | Pictures: find all Japanese ones, decoder/packer, "District 13" line, "Day", credit line | done 2026-12-25 |
 | 5 | Play the whole game through in English; every scene, choice, error and ending | done 2026-12-25 (automatic player; fights not won by hand) |
-| 6 | User review, fixes | to do |
-| 7 | Patches, README, release (only when the user says so) | to do |
+| 6 | User review, fixes | tested by the user 2026-12-25, reports welcome |
+| 7 | Patches, README, release | 1.0 released 2026-12-25 |
 
 ## For the user to decide (recommendation first)
 1. (approved 2026-12-25) Names: AnimEigo's English spellings (Priss, Linna, Nene, Sylia, Boomer, Genom), as with Urusei Yatsura.

@@ -48,3 +48,9 @@
 - Didn't work at first: directions learned under a wrong place name sent the explorer in circles; lift floors must count as separate places.
 - Next: milestone 6, the user plays it and says what to change.
 - Afterwards: the day 2 dead end fixed on the user's wish and tested in the simulator (NOTES, "Dead ends"). First try crashed (value one byte short), found by the test.
+
+## 2026-12-25 Release 1.0
+- Finished: README, eight screenshots from the emulator, one patch per disk (smallpatch.py; 53 KB and 17 KB, rebuilt and compared, also with xdelta3 alone),
+  repository bubblegumcrisis-pc98-en. A fresh clone rebuilds the same disks without nasm.
+- Learned: fight keys are Z and X (attacks), 8 jump, 2 duck, 4/6 move. The office is silent in the original; the street has music.
+- Next: reports from players; the ending and the fights in a real emulator.

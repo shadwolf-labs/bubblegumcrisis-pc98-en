@@ -25,7 +25,7 @@ English running in the game's own window in a simulator (tools/sim.py). Since mi
   Don't download PC-98 ROM files; the user has them (np2/ here, and the Harlock folder).
 - Git: user shadwolf-labs, 344594856+shadwolf-labs@users.noreply.github.com. Commit after each working step. Never commit game data
   or anything extracted from it (DISK/, np2/, next/, *.d88, work/, captures/, ROM files, the full Japanese script).
-- **No version numbers, no push, no release until the user says so** (what they asked for on Harlock).
+- 1.0 was released on 2026-12-25 on the user's word (github.com/shadwolf-labs/bubblegumcrisis-pc98-en). **No further push, version or release until the user says so.**
 - Release patches: smallpatch.py from ..\_patch tool (read CLAUDE_section.md there), one per disk, against the .d88 files in DISK/.
 
 ## Every task

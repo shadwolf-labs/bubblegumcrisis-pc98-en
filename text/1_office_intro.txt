@@ -361,7 +361,7 @@
 363|"Have you got something against me?"
 364|"Welcome... Look, you can stay, but I wish you'd order something..."
 365|"Sorry. The boss caught me. You can't use the back door."
-366|"The vagrant who killed himself? He was a vagrant, so nobody knows where he lived.../<W>Let's see... There's a tunnel in Central where the vagrants live. You might find a lead there. Try asking the others here in the building, too."
+366|"The vagrant who killed himself? He was a vagrant, so nobody knows where he lived...<W>Let's see... There's a tunnel in Central where the vagrants live. You might find a lead there. Try asking the others here in the building, too."
 367|"The clinic? Go out that door into the hallway and turn right."
 368|"The Cadillacs? Leon knows all about them."
 369|"Lieutenant Gregory? I hear he's away on a business trip overseas."

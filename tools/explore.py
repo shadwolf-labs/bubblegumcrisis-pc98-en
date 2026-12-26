@@ -11,6 +11,13 @@ def story(g):
     return (g.b(3), g.b(0), g.b(0x2c), bytes(f).hex(), bytes(g.b(c) for c in COUNT).hex())
 def cell(g):
     k = g.stop; return (k, g.files.get(0xd000), g.files.get(0xe000) if k == 'S' else g.at[1] if k else None) + story(g)
+def flag(c, n): return bytes.fromhex(c[6])[n >> 3] >> (n & 7) & 1
+def dead(c):
+    """states from which the original game cannot be finished (NOTES, "Dead ends"): not explored further"""
+    return (flag(c, 0xb) or flag(c, 0x17)) and not flag(c, 0xa) and c[4] < 9
+def lost(c):
+    """day 2: b(5) counts who was asked about the vagrant (desk 1, office 2, corridor 4), but the quiz man and a shop use it too; keep to the clean path"""
+    return c[4] in (6, 7, 8) and not flag(c, 0xa) and c[7][2:4] not in (('01', '03', '05', '07') if flag(c, 0xd) else ('00', '01'))
 def moves(g):
     """the walking rules of the street engine (script file 39): f(x, row, direction) -> (x, row, does it trigger something)"""
     m = g.peek(0xea00, 0x1600); lo, hi = (1, 397) if g.street() else (g.w(0x10), g.w(0x10) + 0x25)
@@ -147,9 +154,12 @@ def task(a):
             if c2 != c: out.append((c2, g.snap(), c, act))
             c = c2
         if tour:                                                                # go to one area, talk to everybody there
-            for i in range(30):
+            for i in range(16):
                 if c[:3] == tour[0] or c[:3] not in tour[1]: break
-                do(tour[1][c[:3]])
+                q = c[:3]; do(tour[1][q])
+                if c[:3] == q and q[0] == 'S':                                  # door shut: some open after a talk
+                    for v in range(len(g.people())):
+                        if c[:3] == q: do(('talk', v))
             if c[:3] == tour[0]:
                 for v in range(len(g.people())):
                     for _ in range(2):
@@ -161,7 +171,16 @@ def task(a):
     except play.Stuck as e: err = (str(e), c, did[-1:])
     except Exception as e: err = (repr(e), c, did[-1:])
     return out, did, R.pages, R.texts, err, ways
+def key_areas():
+    """areas whose script can move the story on (sets a story flag): visited first"""
+    o = set(); f = None
+    for l in open(os.path.join(game.WORK, 'scenes.txt'), encoding='utf-8'):
+        if l.startswith('===== FILE'): f = int(l.split()[2]), int(l.split('disk ')[1][0]) - 1
+        elif l.strip().startswith('add ') and l.split()[2] != '0' and int(l.split()[1], 16) < 0x40: o.add((f[1], f[0]))
+    return o
+KEY = set()
 def main(seconds, fresh=False):
+    KEY.update(key_areas())
     os.makedirs(OUT, exist_ok=True); p = os.path.join(OUT, 'archive.pkl')
     A = {} if fresh or not os.path.exists(p) else pickle.load(open(p, 'rb'))
     A.setdefault('order', {}); A.setdefault('cells', {}); A.setdefault('pages', {}); A.setdefault('texts', set()); A.setdefault('tried', {}); A.setdefault('visits', collections.Counter()); A.setdefault('err', collections.Counter()); A.setdefault('gain', collections.Counter())
@@ -178,13 +197,14 @@ def main(seconds, fresh=False):
                 c = max(ks, key=lambda k: random.random() * (1 + (k[0] == 'S')) * (1 + A['gain'][k]) / (1 + A['visits'][k]) ** 1.2 * (3 if k[4] >= hi - 1 else 1))
                 z = A['cells'][c][0]; A['visits'][c] += 1; t = {c: A['tried'].get(c, set())}
                 if random.random() < TOUR:
-                    ks = sorted(A['order'], key=lambda q: (q[0], A['order'][q]))[-6:]; areas = {q for q in A['ways'].values() if q[0] == 'S'}
-                    from_ = {}
+                    areas = {q for q in A['ways'].values() if q[0] == 'S'}; rank = lambda k: (k[0], int(k[1], 16).bit_count())
+                    ks = sorted({k[:2] for k in A['order']}, key=rank)[-4:]; from_ = {}                 # the furthest points of the story: (step, flags)
                     for k in A['cells']:
-                        if (k[4], *k[6:]) in ks and k[0] in ('S', 'N') and k[5] < 4: from_.setdefault(((k[4], *k[6:]), k[5]), []).append(k)
+                        if (k[4], k[6]) in ks and k[0] in ('S', 'N') and k[5] < 4: from_.setdefault(((k[4], k[6]), k[5]), []).append(k)
                     if from_ and areas:
-                        w, q = min(((w, q) for w in from_ for q in areas), key=lambda e: (A['tours'][e] - .8 * (ks.index(e[0][0]) / len(ks)), random.random()))
-                        A['tours'][w, q] += 1; c = random.choice(from_[w]); z = A['cells'][c][0]; t = {}; tour = (q, policy(A, q, random))
+                        w, q = min(((w, q) for w in from_ for q in areas), key=lambda e: (A['tours'][e] - (e[1][2] in KEY) - .8 * ks.index(e[0][0]) / len(ks), random.random()))
+                        A['tours'][w, q] += 1; top = max(from_[w], key=lambda k: (sum(bytes.fromhex(k[7])), random.random()))
+                        c = random.choice(from_[w] + [top] * len(from_[w])); z = A['cells'][c][0]; t = {}; tour = (q, policy(A, q, random))
             jobs.append(pool.apply_async(task, ((z, t, seed, 1 if z is None else 6, tour),)))
         start()
         while jobs:
@@ -192,11 +212,13 @@ def main(seconds, fresh=False):
                 jobs.remove(j); out, did, pages, texts, err, ways = j.get(); n += 1; new = texts - A['texts']
                 for c, a in did: A['tried'].setdefault(c, set()).add(a)
                 for c, z, par, act in out:
+                    if dead(c) or lost(c): continue
                     if c not in A['cells']: A['cells'][c] = (z, par, act)
                     A['order'].setdefault((c[4], *c[6:]), len(A['order']))
                     if new: A['gain'][c] += 1
                 A['texts'] |= texts
-                for p_, a_, q_ in ways: A['ways'][p_, a_] = q_
+                for p_, a_, q_ in ways:
+                    if p_ != q_ or (p_, a_) not in A['ways']: A['ways'][p_, a_] = q_       # a door that was locked once is still a way
                 for t, v in pages.items(): A['pages'].setdefault(t, v)
                 if err: A['err'][str(err)[:300]] += 1
             if time.time() < end and A['cells'] or n == 0 and not jobs:

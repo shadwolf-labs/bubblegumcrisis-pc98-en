@@ -403,10 +403,10 @@
 1148|  In the past few months, more and more of them have collapsed from illness and hunger. Last night, an old man slipped into an open manhole at a construction site on a back street in the Slums and died./  The man was unemployed. He is said to have lived on alcohol and drugs, hardly ever eating a proper meal. The AD Police, who are investigating...
 1149|=/  HIT SPACE KEY
 1150|ID cards:
-1151|  You have four. One is a Genom VIP card, altered so that it will get you in./"Guest"  "Sales"  "Research"  "VIP"
-1152|  You have four. The one Dr. Okada had seems to be a Genom VIP card, but it hasn't been altered yet, so you can't use it./"Guest"  "Sales"  "Research"  "VIP"
-1153|  You have three. The one Kim had seems to be for suppliers of Genom's weapons research division./"Guest"  "Sales"  "Research"
-1154|  ID cards for the Genom building. You have two. The one Sam had seems to be for suppliers of the sales division./"Guest"  "Sales"
+1151|  You have four. One is a Genom VIP card, altered so that it will get you in./  "Guest"  "Sales"  "Research"  "VIP"
+1152|  You have four. The one Dr. Okada had seems to be a Genom VIP card, but it hasn't been altered yet, so you can't use it./  "Guest"  "Sales"  "Research"  "VIP"
+1153|  You have three. The one Kim had seems to be for suppliers of Genom's weapons research division./  "Guest"  "Sales"  "Research"
+1154|  ID cards for the Genom building. You have two. The one Sam had seems to be for suppliers of the sales division./  "Guest"  "Sales"
 1155|  You have one. It has 'Guest' in small print on the front, and a large letter G.
 1156|  A photo taken at an indoor ski slope. It shows Yuko and three others.//On the back: Keith, Mick, John, Yuko, 2033.5.5
 1157|  K3 is a drug developed by Dr. Goedel that dulls the body's rejection of foreign matter./  It is a far more powerful stimulant than K2. Genom tried to use it to develop a new weapon.

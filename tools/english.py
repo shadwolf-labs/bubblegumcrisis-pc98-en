@@ -2,6 +2,7 @@
 How the text files are read:
   /  new line     <W>  wait for a key, then a fresh page     #  comment
   Long lines are wrapped. A speech that starts with a name (Sylia: "...) gets its other lines indented by 4; so does a line or page starting with +
+  A line that starts with blanks (indented by hand) keeps that indent when it is wrapped.
   <CLS>, <W>, <K> and new lines at the very start and end are copied from the Japanese and must not be written.
   A line starting with = is taken exactly as written, control marks included."""
 import glob, os, re
@@ -33,7 +34,8 @@ def windows(rows, ids):
     for k in range(1150, 1161): out[k] = (54, 7, False)          # printed by a shared routine in either of two windows
     for k in (473, 481, 488, 492): out[k] = (52, 1, True)          # hospital: the cursor is set by a routine, column 14
     return out
-def wrap(e, width):
+ARTICLES = {1145, 1148}                                      # newspaper: only the first line of a paragraph is indented
+def wrap(e, width, article=False):
     pages = []
     for page in e.split('<W>'):
         o = []; ind = 4 if page.startswith('+') else 0; page = page.lstrip('+')
@@ -42,6 +44,7 @@ def wrap(e, width):
             if k == 0 and ind: l = ' ' * 4 + l
             elif ind and k: l = ' ' * 4 + l.lstrip()
             lead = re.match(' *', l)[0]; cur = lead
+            if lead and not article: hang = len(lead)
             for w in re.findall(r'\S+ *', l[len(lead):]):
                 if len((cur + w).rstrip()) > width and cur.strip(): o.append(cur.rstrip()); cur = ' ' * hang
                 cur += w
@@ -60,7 +63,7 @@ def slots(files=None):
         if e.startswith('='): e = e[1:]
         else:
             body = ''.join(k[at:]); pre = re.match(f'{MARK}*', body)[0]; post = re.search(f'{MARK}*$', body)[0]
-            e = pre + (e if free else wrap(e, w - 2 if w > 50 else w)) + post
+            e = pre + (e if free else wrap(e, w - 2 if w > 50 else w, n in ARTICLES)) + post
         for page in re.split('<CLS>|<W>|<K>', e):
             ls = page.split('/')
             if max(map(len, ls)) > w: bad.append(f'P{n} wider than {w}: {max(ls, key=len)}')

@@ -77,8 +77,12 @@ Marked **[proved]** = checked on the data or in the simulator, **[likely]** = st
 - The mini-game and the four fights are not played but decided at random (ENDS in play.py), because the explorer cannot fight. Everything before and after is real.
 - Story counters besides the flags: b(5) who was asked about the vagrant, b(1f) talks with Leon, b(34)/b(35)/b(36) day 6, b(3c)/b(17) doors armed in the Genom building.
 
-## Dead ends in the original game (not caused by the translation; scripts unchanged)
+## Dead ends in the original game (not caused by the translation)
 - **Day 2:** the drunk at the yakitori bar (script 155, person 3, tells of "research on drugs") sets flag b, which needs no earlier clue. While flag b is set and
   flag a is not, Leon (133), the office (110) and the corridor (132) no longer give their parts of the story, so flag a can never be set and day 2 cannot be finished.
   Proved on the original Japanese disks in the simulator: same state, with flag b Leon never sets flag d, without it he does.
+  **Fixed in the English version (user's wish, 2026-12-25), build.py:** the drunk now sets flag b to the value of flag a, so talking to him early does nothing.
+  Script 155 at 3c2: jump to the new command at 3b0, in the unused rest of the text slot before it; nothing moved. An "f(x)" value needs the prefix e0
+  (e0 e3 0a 42 40); without it the interpreter crashes. Tested in the simulator: early talk, then the whole clue hunt up to the bar again.
+  Old stuck saves are freed by talking to the drunk again, unless Leon was visited while stuck (then b(4)=1 and the desk stays shut).
 - **Day 2, can be undone:** b(5) is also changed by the quiz man (154) and at the aerobics class (99); a wrong value stops the vagrant questions from adding up to 7.

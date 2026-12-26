@@ -47,3 +47,4 @@
   Roughly 120 lines (mostly small talk) were never reached by the player; they passed only the automatic width and height check.
 - Didn't work at first: directions learned under a wrong place name sent the explorer in circles; lift floors must count as separate places.
 - Next: milestone 6, the user plays it and says what to change.
+- Afterwards: the day 2 dead end fixed on the user's wish and tested in the simulator (NOTES, "Dead ends"). First try crashed (value one byte short), found by the test.

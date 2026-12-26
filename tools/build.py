@@ -29,6 +29,11 @@ def main(*files):
             k = ids.setdefault((e, slot), len(ids)); used += 1
             d[p:p + slot - 1] = bytes([0xe7, k]) if slot == 3 else (b'\xe6' + struct.pack('<H', k)).ljust(slot - 1, b'\0')
         if w: D[n].write(s, i, bytes(d))
+    # the one change to the game itself (asked for by the user): on day 2 the drunk (file 155) sets flag b only if the clue about the vagrant, flag a, is known.
+    # Before, talking to him too early blocked the story for good (NOTES, "Dead ends"). "flag b = -1, return" becomes a jump to "flag b = f(a), return", which is
+    # one byte longer and stands in the unused rest of the text slot before it (the English is in the bank): nothing moves
+    d = bytearray(D[2].read(0, 155)); assert d[0x3c2:0x3cb] == bytes.fromhex('06e30b4021e3014003') and d[0x38b:0x38d] == b'\xc0\xe6' and not any(d[0x38f:0x3c2])
+    d[0x3c2:0x3c5] = b'\x01' + struct.pack('<H', 0x3b0); d[0x3b0:0x3ba] = bytes.fromhex('06e30b40e0e30a424003'); D[2].write(0, 155, bytes(d))
     # credit: a small routine in the unused bytes after the last command of the intro script; the wait call of the logo screen goes through it
     d = bytearray(D[1].read(1, 1)); k = ids.setdefault((CREDIT[0], 4), len(ids)); assert d[0x7e:0x81] == b'\x02\x9a\x15' and d[0x1634] == 0xd5
     r = bytes([7, 0xe3, 0x70, 0x40, 0xe3, CREDIT[1], 0x40, 7, 0xe3, 0x71, 0x40, 0xe3, CREDIT[2], 0x40, 0xc0, 0xe6]) + struct.pack('<H', k) + b'\0\x01\x9a\x15'

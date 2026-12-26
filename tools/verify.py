@@ -1,8 +1,8 @@
 """Checks the built disks against the originals: python -X utf8 tools/verify.py. Every script file must be the same outside its text slots
-(apart from the few cursor bytes of pictures.py and the credit routine of build.py); every other changed file must be one we meant to change; same sizes; originals untouched."""
+(apart from the few cursor bytes of pictures.py, the credit routine and the day 2 fix of build.py); every other changed file must be one we meant to change; same sizes; originals untouched."""
 import hashlib, os
 import disk, extract, game
-MOVED = {(1, 0, 60): {0x82b}, (1, 0, 50): {0x35a, 0x365}, (2, 0, 128): {0x8b4}, (2, 0, 145): {0x62c}, (1, 1, 1): {0x7f, 0x80, *range(0x1640, 0x1660)}, (2, 1, 71): {0x641}, (2, 1, 117): {0x1674, 0x167f}}
+MOVED = {(1, 0, 60): {0x82b}, (1, 0, 50): {0x35a, 0x365}, (2, 0, 128): {0x8b4}, (2, 0, 155): {0x3c2, 0x3c3, 0x3c4}, (2, 0, 145): {0x62c}, (1, 1, 1): {0x7f, 0x80, *range(0x1640, 0x1660)}, (2, 1, 71): {0x641}, (2, 1, 117): {0x1674, 0x167f}}
 PICTURES = {(1, 0, 44), (1, 1, 11), (2, 1, 129), (2, 1, 130), *((2, 1, i) for i in range(108, 117))}
 def main():
     O = {n: disk.Disk(n) for n in (1, 2)}; bad = []; same = scripts = 0; seen = set()

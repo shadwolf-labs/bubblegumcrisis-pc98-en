@@ -17,3 +17,5 @@
 - 2026-12-25: the Cadillacs' place is "hideout" for both Japanese words used. Reverse: text/*.txt.
 - 2026-12-25: the credit "anime video series" became "the anime series" to stay centred. Reverse: paragraph 301 in text/1_office_intro.txt.
 - 2026-12-25: the day 2 dead end of the original game was left as it is, because only translation changes are allowed; the user decides whether to fix it.
+- 2026-12-25, **decided by the user**: the day 2 dead end (drunk at the yakitori bar) is fixed in the English version, the only change to the game itself.
+  Reverse: remove the "drunk" lines in build.py and the (2, 0, 155) entry in verify.py. Mention it in the README.

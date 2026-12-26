@@ -287,10 +287,10 @@
 1036|"Good work today. How about some oolong tea?"
 1037|"Good work today. How about some tea?"
 1038|=<CLS>"Good luck,
-1039|= Priss."
-1040|= Nene."
-1041|= Linna."
-1042|= Sylia."
+1039|=Priss."
+1040|=Nene."
+1041|=Linna."
+1042|=Sylia."
 1043|Returning to the meeting.
 # --- Downtown: schools
 1044|"I'm a delinquent. There've always been delinquents, in every age."

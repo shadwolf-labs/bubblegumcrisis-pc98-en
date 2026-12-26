@@ -8,12 +8,12 @@ COUNT = (4, 5, 7, 0xf, 0x14, 0x1f, 0x34, 0x35, 0x36, 0x3c, 0x17)   # counters th
 def story(g):
     f = bytearray(g.flags())
     for t in TEMP: f[t >> 3] &= ~(1 << (t & 7))
-    return (g.b(3), g.b(0), g.b(0x2c), bytes(f).hex(), bytes(g.b(c) for c in COUNT).hex())
+    return (g.b(3), g.b(0), g.b(0x2c), bytes(f).hex(), bytes([*(g.b(c) for c in COUNT), g.b(0x5a) if g.b(0) > 0x1a else 0]).hex())   # 5a: day 7, a timer before that
 def place(g):
     """area file; for rooms also the camera position, as several rooms share one file"""
-    return (*g.files.get(0xe000), *([] if g.street() else [g.w(0x10)]))
+    return (*g.files.get(0xe000), *([] if g.street() else [g.w(0x10)]), *([g.b(0x37)] if g.files.get(0xe000) == (1, 116) else []))     # 116: lift hall, b(37) = floor
 def cell(g):
-    k = g.stop; return (k, g.files.get(0xd000), place(g) if k == 'S' else g.at[1] if k else None) + story(g)
+    k = g.stop; return (k, g.files.get(0xd000), place(g) if k == 'S' else g.at[1] if k else g.files.get(0xe000)) + story(g)
 def flag(c, n): return bytes.fromhex(c[6])[n >> 3] >> (n & 7) & 1
 def dead(c):
     """states from which the original game cannot be finished (NOTES, "Dead ends"): not explored further"""
@@ -134,11 +134,11 @@ class Run:
                     g.hold(g.TALK); break
                 g.hold([] if not g.b(0x46) else g.RIGHT if x > p else g.LEFT)
         s.settle()
-def policy(A, target, rnd):
+def policy(A, target, rnd, drop=.1):
     """the way to an area from every place, learned from the moves made so far: {place: action}"""
     back = collections.defaultdict(list)
     for (p, a), q in A['ways'].items():
-        if p != q and rnd.random() > .1: back[q].append((p, a))
+        if p != q and rnd.random() >= drop: back[q].append((p, a))
     way = {}; todo = collections.deque([target]); seen = {target}
     while todo:
         q = todo.popleft(); rnd.shuffle(back[q])
@@ -168,6 +168,7 @@ def task(a):
                 if c[:3] == q and q[0] == 'S':                                  # door shut: some open after a talk
                     for v in range(len(g.people())):
                         if c[:3] == q: do(('talk', v))
+            if c[:3] != tour[0]: err = ('tour', tour[0][2], 'stopped at', c[2], 'way known' if c[:3] in tour[1] else 'no way')
             if c[:3] == tour[0]:
                 for v in range(len(g.people())):
                     for _ in range(2):
@@ -207,7 +208,7 @@ def spots():
             for a, b in re.findall(r'\bpos>=?([0-9a-f]+)\)*&\(*pos<=?([0-9a-f]+)', l): o[f].add((int(a, 16) + int(b, 16)) // 2)
     return {k: sorted(v) for k, v in o.items()}
 def main(seconds, fresh=False):
-    KEY.update(key_areas() | {(1, 77), (1, 130)})   # doors to the scenes in files 78 and 131
+    KEY.update(key_areas() | {(1, 77), (1, 130), (1, 114), (1, 129), (1, 135)})   # doors to the scenes in files 78, 131 and the finale
     os.makedirs(OUT, exist_ok=True); p = os.path.join(OUT, 'archive.pkl')
     A = {} if fresh or not os.path.exists(p) else pickle.load(open(p, 'rb'))
     A.setdefault('order', {}); A.setdefault('cells', {}); A.setdefault('pages', {}); A.setdefault('texts', set()); A.setdefault('tried', {}); A.setdefault('visits', collections.Counter()); A.setdefault('err', collections.Counter()); A.setdefault('gain', collections.Counter())
@@ -224,15 +225,16 @@ def main(seconds, fresh=False):
                 c = max(ks, key=lambda k: random.random() * (1 + (k[0] == 'S')) * (1 + A['gain'][k]) / (1 + A['visits'][k]) ** 1.2 * (3 if k[4] >= hi - 1 else 1))
                 z = A['cells'][c][0]; A['visits'][c] += 1; t = {c: A['tried'].get(c, set())}
                 if random.random() < TOUR:
-                    areas = {q for q in A['ways'].values() if q[0] == 'S'}; rank = lambda k: (k[0], int(k[1], 16).bit_count())
+                    areas = {q for q in A['ways'].values() if q[0] == 'S'}; rank = lambda k: (k[0], int(k[1], 16).bit_count(), sum(bytes.fromhex(k[2])))
+                    point = lambda k: (k[4], k[6], k[7][12:18] if k[4] < 0x1b else k[7][4:10] + k[7][22:24])                               # step, flags, stages of day 6 (b34-b36) and day 7
                     known = collections.Counter(k[2] for k in A['cells'] if k[0] == 'S')            # places seldom seen come first
-                    ks = sorted({k[:2] for k in A['order']}, key=rank)[-4:]; from_ = {}                 # the furthest points of the story: (step, flags)
+                    ks = sorted({point(k) for k in A['cells']}, key=rank)[-2:]; from_ = {}                 # the furthest points of the story: (step, flags)
                     for k in A['cells']:
-                        if (k[4], k[6]) in ks and k[0] in ('S', 'N') and k[5] < 4: from_.setdefault(((k[4], k[6]), k[5]), []).append(k)
+                        if point(k) in ks and k[0] in ('S', 'N') and k[5] < 4: from_.setdefault((point(k), k[5]), []).append(k)
                     if from_ and areas:
                         w, q = min(((w, q) for w in from_ for q in areas), key=lambda e: (A['tours'][e] - (e[1][2][:2] in KEY) - .8 * ks.index(e[0][0]) / len(ks), known[e[1][2]] * random.random()))
-                        A['tours'][w, q] += 1; top = max(from_[w], key=lambda k: (sum(bytes.fromhex(k[7])), random.random()))
-                        c = random.choice(from_[w] + [top] * len(from_[w])); z = A['cells'][c][0]; t = {}; tour = (q, policy(A, q, random))
+                        A['tours'][w, q] += 1; top = max(from_[w], key=lambda k: (sum(bytes.fromhex(k[7][:20])), random.random()))
+                        c = random.choice(from_[w] + [top] * len(from_[w])); z = A['cells'][c][0]; t = {}; pol = policy(A, q, random); tour = (q, pol if c[:3] in pol else policy(A, q, random, 0))
             jobs.append(pool.apply_async(task, ((z, t, seed, 1 if z is None else 6, tour),)))
         start()
         while jobs:
@@ -248,7 +250,7 @@ def main(seconds, fresh=False):
                 for p_, a_, q_ in ways:
                     if p_ != q_ or (p_, a_) not in A['ways']: A['ways'][p_, a_] = q_       # a door that was locked once is still a way
                 for t, v in pages.items(): A['pages'].setdefault(t, v)
-                if err: A['err'][str(err)[:300]] += 1
+                if err: A['err'][(max(k[4] for k in A['cells']), str(err)[:300])] += 1
             if time.time() < end and A['cells'] or n == 0 and not jobs:
                 while len(jobs) < 16: start()
             time.sleep(.004)
